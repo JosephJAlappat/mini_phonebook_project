@@ -1,0 +1,4003 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>mini-phonebook</title>
+    <meta name="description" content="mini-phonebook — A private address book for your most important personal and professional contacts, designed with clean Apple aesthetics, real-time search, alphabetized list, and full detail views.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#000000">
+    
+    <!-- Typography: 8-Bit Vintage Video Game & Clean Monospace Typefaces -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=VT323&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=SF+Pro+Display:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22></text></svg>">
+    
+    <!-- Stylesheet -->
+    <style>
+/* ==========================================================================
+   MINI-PHONEBOOK — LIQUID GLASS DESIGN SYSTEM & STYLESHEET
+   Retro 8-Bit Title Card with Monoglyphic Clean Monospace Typography
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. Font Definitions: Retro Byte & Monoglyphic
+   -------------------------------------------------------------------------- */
+@font-face {
+    font-family: 'Retro Byte - Vintage 8Bit Video Game Font';
+    src: local('Retro Byte - Vintage 8Bit Video Game Font'), local('Retro Byte'), local('RetroByte');
+}
+
+@font-face {
+    font-family: 'Retro Byte';
+    src: local('Retro Byte'), local('Retro Byte - Vintage 8Bit Video Game Font'), local('RetroByte');
+}
+
+@font-face {
+    font-family: 'Monoglyphic - Clean Monospace Typeface';
+    src: local('Monoglyphic - Clean Monospace Typeface'), local('Monoglyphic'), local('Monoglyphic Regular'), local('Monoglyphic-Regular');
+}
+
+@font-face {
+    font-family: 'Monoglyphic';
+    src: local('Monoglyphic - Clean Monospace Typeface'), local('Monoglyphic'), local('Monoglyphic Regular'), local('Monoglyphic-Regular');
+}
+
+/* --------------------------------------------------------------------------
+   1. Design Tokens & Liquid Glass Color Palettes
+   -------------------------------------------------------------------------- */
+:root {
+    /* Typography Tokens */
+    --mono-font: "Monoglyphic - Clean Monospace Typeface", "Monoglyphic", "JetBrains Mono", "Space Mono", "IBM Plex Mono", "Fira Code", "SF Mono", Menlo, Consolas, Monaco, monospace;
+    --retro-font: "Retro Byte - Vintage 8Bit Video Game Font", "Retro Byte", "Press Start 2P", "Pixelify Sans", "Silkscreen", "VT323", monospace;
+
+    /* Apple Pure Dark Liquid Glass (Pure Black Background) */
+    --apple-bg: #000000;
+    --apple-bg-secondary: rgba(22, 28, 38, 0.55);
+    
+    /* Liquid Glass Material Tokens */
+    --liquid-glass-bg: rgba(26, 26, 28, 0.65);
+    --liquid-glass-card: rgba(24, 24, 26, 0.72);
+    --liquid-glass-card-hover: rgba(38, 38, 42, 0.85);
+    --liquid-glass-card-active: rgba(0, 113, 227, 0.25);
+    
+    --liquid-glass-border: rgba(255, 255, 255, 0.16);
+    --liquid-glass-border-hover: rgba(255, 255, 255, 0.35);
+    --liquid-glass-border-active: #0071e3;
+    
+    --liquid-glass-specular: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 1px 0 rgba(0, 0, 0, 0.3);
+    --liquid-glass-specular-subtle: inset 0 1px 0.5px 0 rgba(255, 255, 255, 0.2);
+    
+    --liquid-glass-blur: blur(28px) saturate(210%) contrast(106%);
+    --liquid-glass-nav-blur: blur(32px) saturate(220%) contrast(108%);
+
+    --apple-nav-bg: rgba(10, 10, 12, 0.75);
+    --apple-input-bg: rgba(255, 255, 255, 0.08);
+    --apple-input-focus: rgba(0, 113, 227, 0.38);
+
+    --apple-text: #f5f5f7;
+    --apple-text-secondary: #9da3af;
+    --apple-text-muted: #6b7280;
+
+    /* Apple Signature Radiant Accents - No Purple */
+    --apple-blue: #0071e3;
+    --apple-blue-hover: #0077ed;
+    --apple-blue-subtle: rgba(0, 113, 227, 0.22);
+    --apple-blue-glow: 0 0 28px rgba(0, 113, 227, 0.45);
+
+    --apple-green: #30d158;
+    --apple-green-subtle: rgba(48, 209, 88, 0.22);
+    --apple-orange: #ff9f0a;
+    --apple-orange-subtle: rgba(255, 159, 10, 0.22);
+    --apple-red: #ff453a;
+    --apple-red-subtle: rgba(255, 69, 58, 0.22);
+    --apple-yellow: #ffd60a;
+    --apple-gold-subtle: rgba(255, 214, 10, 0.2);
+
+    /* Apple Liquid Shadows */
+    --apple-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.45);
+    --apple-shadow-md: 0 16px 40px -8px rgba(0, 0, 0, 0.65);
+    --apple-shadow-lg: 0 28px 70px -12px rgba(0, 0, 0, 0.85);
+    --apple-shadow-glass: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+
+    /* Radii */
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+    --radius-pill: 9999px;
+}
+
+[data-theme="light"] {
+    /* Apple Pure Light Liquid Glass (Pure White Background) */
+    --apple-bg: #ffffff;
+    --apple-bg-secondary: rgba(245, 245, 247, 0.7);
+    
+    --liquid-glass-bg: rgba(255, 255, 255, 0.85);
+    --liquid-glass-card: rgba(255, 255, 255, 0.9);
+    --liquid-glass-card-hover: #ffffff;
+    --liquid-glass-card-active: rgba(0, 113, 227, 0.12);
+
+    --liquid-glass-border: rgba(0, 0, 0, 0.1);
+    --liquid-glass-border-hover: rgba(0, 113, 227, 0.4);
+    --liquid-glass-border-active: #0071e3;
+
+    --liquid-glass-specular: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 1px 0 rgba(0, 0, 0, 0.05);
+    --liquid-glass-specular-subtle: inset 0 1px 0.5px 0 rgba(255, 255, 255, 0.8);
+
+    --apple-nav-bg: rgba(255, 255, 255, 0.85);
+    --apple-input-bg: rgba(0, 0, 0, 0.04);
+    --apple-input-focus: rgba(0, 113, 227, 0.25);
+
+    --apple-text: #111827;
+    --apple-text-secondary: #4b5563;
+    --apple-text-muted: #9ca3af;
+
+    --apple-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.04);
+    --apple-shadow-md: 0 16px 40px -8px rgba(0, 0, 0, 0.08);
+    --apple-shadow-lg: 0 28px 70px -12px rgba(0, 0, 0, 0.12);
+    --apple-shadow-glass: 0 20px 50px rgba(0, 0, 0, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Monochrome Liquid Background
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+button, input, select, textarea {
+    font-family: var(--mono-font);
+}
+
+body {
+    font-family: var(--mono-font);
+    background-color: var(--apple-bg);
+    color: var(--apple-text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    position: relative;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Monochromatic Liquid Glass Backdrop (Black & White Only) */
+.apple-liquid-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background: var(--apple-bg);
+}
+
+.liquid-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    will-change: transform, opacity;
+}
+
+.orb-monochrome-1 {
+    width: 650px;
+    height: 650px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 70%);
+    top: -15%;
+    left: 20%;
+    animation: liquidDrift 24s ease-in-out infinite alternate;
+}
+
+.orb-monochrome-2 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0, 113, 227, 0.08) 0%, rgba(0, 113, 227, 0) 70%);
+    bottom: -15%;
+    right: 15%;
+    animation: liquidDrift 28s ease-in-out infinite alternate;
+    animation-delay: -8s;
+}
+
+[data-theme="light"] .orb-monochrome-1 {
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0) 70%);
+}
+
+[data-theme="light"] .orb-monochrome-2 {
+    background: radial-gradient(circle, rgba(0, 113, 227, 0.05) 0%, rgba(0, 113, 227, 0) 70%);
+}
+
+
+@keyframes liquidDrift {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+    50% { transform: translate(80px, 60px) scale(1.15) rotate(120deg); }
+    100% { transform: translate(-60px, 90px) scale(0.92) rotate(240deg); }
+}
+
+/* Custom Liquid Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    backdrop-filter: blur(8px);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 113, 227, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   3. Apple Liquid Glass Global Navigation
+   -------------------------------------------------------------------------- */
+.apple-globalnav {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 52px;
+    background: var(--apple-nav-bg);
+    backdrop-filter: var(--liquid-glass-nav-blur);
+    -webkit-backdrop-filter: var(--liquid-glass-nav-blur);
+    border-bottom: 1px solid var(--liquid-glass-border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2), var(--liquid-glass-specular-subtle);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.apple-globalnav-inner {
+    max-width: 1240px;
+    width: 100%;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.apple-nav-left {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.apple-logo-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--apple-text);
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.apple-logo-link:hover {
+    opacity: 0.85;
+    transform: scale(1.02);
+}
+.apple-logo-icon {
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--apple-text);
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.4));
+}
+.apple-logo-title {
+    font-family: var(--retro-font);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.apple-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    list-style: none;
+}
+
+.apple-nav-links button {
+    background: none;
+    border: none;
+    color: var(--apple-text-secondary);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: -0.01em;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    transition: all 0.25s ease;
+}
+
+.apple-nav-links button:hover {
+    color: var(--apple-text);
+    background: var(--apple-input-bg);
+}
+
+.apple-nav-links button.active {
+    color: #ffffff;
+    background: var(--apple-blue);
+    box-shadow: 0 2px 12px rgba(0, 113, 227, 0.45);
+}
+
+.apple-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.apple-nav-btn {
+    background: var(--apple-input-bg);
+    border: 1px solid var(--liquid-glass-border);
+    box-shadow: var(--liquid-glass-specular-subtle);
+    backdrop-filter: blur(12px);
+    color: var(--apple-text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.apple-nav-btn:hover {
+    color: var(--apple-text);
+    border-color: var(--liquid-glass-border-hover);
+    transform: scale(1.08);
+}
+
+.apple-nav-badge-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--apple-input-bg);
+    border: 1px solid var(--liquid-glass-border);
+    box-shadow: var(--liquid-glass-specular-subtle);
+    backdrop-filter: blur(14px);
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    color: var(--apple-text-secondary);
+}
+.apple-nav-badge-pill strong {
+    color: var(--apple-text);
+    font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   4. Apple Hero Banner / Liquid Showcase
+   -------------------------------------------------------------------------- */
+.apple-hero-section {
+    padding: 54px 24px 38px;
+    text-align: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.apple-hero-eyebrow {
+    font-family: var(--retro-font);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--apple-blue);
+    margin-bottom: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 18px;
+    background: var(--liquid-glass-card);
+    backdrop-filter: var(--liquid-glass-blur);
+    border: 1px solid var(--liquid-glass-border);
+    box-shadow: var(--liquid-glass-specular-subtle);
+    border-radius: var(--radius-pill);
+}
+
+.apple-hero-headline {
+    font-family: var(--retro-font);
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.05em;
+    color: var(--apple-text);
+    margin-bottom: 20px;
+    text-shadow: 0 4px 24px rgba(0, 113, 227, 0.45);
+    text-transform: uppercase;
+}
+
+.apple-hero-subheadline {
+    font-size: clamp(1.08rem, 2.2vw, 1.35rem);
+    font-weight: 400;
+    line-height: 1.48;
+    color: var(--apple-text-secondary);
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+.apple-hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 32px;
+}
+
+/* Liquid Glass Buttons */
+.apple-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 22px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.apple-btn-primary {
+    background: linear-gradient(135deg, #0077ed 0%, #005bb5 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 24px rgba(0, 113, 227, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+.apple-btn-primary:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 12px 32px rgba(0, 113, 227, 0.6), inset 0 1px 1.5px rgba(255, 255, 255, 0.6);
+}
+
+.apple-btn-secondary {
+    background: var(--liquid-glass-card);
+    backdrop-filter: var(--liquid-glass-blur);
+    -webkit-backdrop-filter: var(--liquid-glass-blur);
+    color: var(--apple-text);
+    border: 1px solid var(--liquid-glass-border);
+    box-shadow: var(--liquid-glass-specular-subtle), var(--apple-shadow-sm);
+}
+.apple-btn-secondary:hover {
+    background: var(--liquid-glass-card-hover);
+    border-color: var(--liquid-glass-border-hover);
+    transform: translateY(-2px) scale(1.02);
+}
+
+/* Liquid Stats Strip */
+.apple-stats-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 16px;
+    background: var(--liquid-glass-card);
+    backdrop-filter: var(--liquid-glass-blur);
+    -webkit-backdrop-filter: var(--liquid-glass-blur);
+    border: 1px solid var(--liquid-glass-border);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--liquid-glass-specular), var(--apple-shadow-sm);
+}
+
+.apple-stat-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    color: var(--apple-text-secondary);
+    border-radius: var(--radius-pill);
+}
+.apple-stat-item strong {
+    color: var(--apple-text);
+    font-weight: 600;
+}
+.apple-stat-item.vip strong { color: var(--apple-yellow); }
+.apple-stat-item.fav strong { color: var(--apple-yellow); }
+.apple-stat-item.work strong { color: var(--apple-blue); }
+
+/* --------------------------------------------------------------------------
+   5. Master-Detail Two-Column Split Layout (Liquid Glass Panes)
+   -------------------------------------------------------------------------- */
+.apple-main-container {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    position: relative;
+    z-index: 1;
+}
+
+.apple-split-view {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 26px;
+    align-items: start;
+    min-height: 740px;
+}
+
+/* --------------------------------------------------------------------------
+   6. Left Column: Searchable & Alphabetized Contact List (Liquid Glass)
+   -------------------------------------------------------------------------- */
+.apple-sidebar-pane {
+    background: var(--liquid-glass-card);
+    backdrop-filter: var(--liquid-glass-blur);
+    -webkit-backdrop-filter: var(--liquid-glass-blur);
+    border: 1px solid var(--liquid-glass-border);
+    box-shadow: var(--liquid-glass-specular), var(--apple-shadow-glass);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 120px);
+    max-height: 860px;
+    position: sticky;
+    top: 74px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.apple-sidebar-header {
+    padding: 20px 22px 16px;
+    border-bottom: 1px solid var(--liquid-glass-border);
+    background: rgba(255, 255, 255, 0.02);
+    z-index: 10;
+}
+
+.apple-sidebar-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.apple-sidebar-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.apple-sidebar-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 2px 10px;
+    background: var(--apple-blue-subtle);
+    border: 1px solid rgba(0, 113, 227, 0.4);
+    color: var(--apple-blue);
+    border-radius: var(--radius-pill);
+}
+
+.apple-sidebar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.apple-icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-pill);
+    background: var(--apple-input-bg);
+    border: 1px solid var(--liquid-glass-border);
+    box-shadow: var(--liquid-glass-specular-subtle);
+    color: var(--apple-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.apple-icon-btn:hover {
+    background: var(--apple-blue);
+    color: #fff;
+    border-color: var(--apple-blue);
+    transform: scale(1.08);
+    box-shadow: 0 4px 16px rgba(0, 113, 227, 0.4);
+}
+
+/* Liquid Search Input */
+.apple-search-box {
+    position: relative;
+    width: 100%;
+    margin-bottom: 14px;
+}
+
+.apple-search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--apple-text-muted);
+    pointer-events: none;
+    display: flex;
+}
+
+.apple-search-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 38px 0 40px;
+    background: var(--apple-input-bg);
+    border: 1px solid var(--liquid-glass-border);
+    box-shadow: var(--liquid-glass-specular-subtle);
+    border-radius: var(--radius-md);
+    color: var(--apple-text);
+    font-family: var(--apple-font);
+    font-size: 0.88rem;
+    outline: none;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.apple-search-input:focus {
+    border-color: var(--apple-blue);
+    box-shadow: 0 0 0 4px var(--apple-input-focus), var(--liquid-glass-specular);
+    background: rgba(255, 255, 255, 0.12);
+}
+.apple-search-input::placeholder {
+    color: var(--apple-text-muted);
+}
+
+.apple-search-clear {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--apple-text-muted);
+    cursor: pointer;
+    display: flex;
+    padding: 2px;
+    border-radius: 50%;
+}
+.apple-search-clear:hover {
+    color: var(--apple-text);
+}
+
+/* Liquid Glass Segmented Pills */
+.apple-segmented-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+}
+.apple-segmented-bar::-webkit-scrollbar {
+    display: none;
+}
+
+.apple-segment-pill {
+    padding: 5px 12px;
+    font-size: 0.76rem;
+    font-weight: 500;
+    border-radius: var(--radius-pill);
+    background: var(--apple-input-bg);
+    color: var(--apple-text-secondary);
+    border: 1px solid var(--liquid-glass-border);
+    box-shadow: var(--liquid-glass-specular-subtle);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.22s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.apple-segment-pill:hover {
+    color: var(--apple-text);
+    background: var(--liquid-glass-card-hover);
+    border-color: var(--liquid-glass-border-hover);
+}
+.apple-segment-pill.active {
+    background: var(--apple-blue);
+    color: #ffffff;
+    font-weight: 600;
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 14px rgba(0, 113, 227, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+/* Alphabetized Contacts Scroll Area */
+.apple-contacts-list-wrapper {
+    flex: 1;
+    overflow-y: auto;
+    position: relative;
+    padding: 10px 14px 20px;
+}
+
+/* Sticky Alphabet Section Group */
+.apple-letter-group {
+    margin-bottom: 14px;
+}
+
+.apple-letter-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: rgba(18, 26, 42, 0.85);
+    backdrop-filter: blur(16px);
+    padding: 6px 10px;
+    margin: 0 -6px 8px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+[data-theme="light"] .apple-letter-header {
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.apple-letter-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--apple-blue-subtle);
+    border: 1px solid rgba(0, 113, 227, 0.3);
+    color: var(--apple-blue);
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.apple-letter-line {
+    flex: 1;
+    height: 1px;
+    background: var(--liquid-glass-border);
+}
+
+.apple-letter-count {
+    font-size: 0.7rem;
+    color: var(--apple-text-muted);
+}
+
+/* Liquid Glass Contact Item Row */
+.apple-contact-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid transparent;
+    cursor: pointer;
+    margin-bottom: 6px;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    user-select: none;
+}
+
+.apple-contact-row:hover {
+    background: var(--liquid-glass-card-hover);
+    border-color: var(--liquid-glass-border-hover);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2), var(--liquid-glass-specular-subtle);
+    transform: translateX(3px);
+}
+
+.apple-contact-row.selected {
+    background: var(--liquid-glass-card-active);
+    border-color: var(--apple-blue);
+    box-shadow: 0 6px 24px rgba(0, 113, 227, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+.apple-contact-row.selected::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 15%;
+    height: 70%;
+    width: 4px;
+    background: var(--apple-blue);
+    border-radius: 0 4px 4px 0;
+    box-shadow: 0 0 12px var(--apple-blue);
+}
+
+/* Avatar Circle */
+.apple-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    position: relative;
+}
+
+.apple-avatar.large {
+    width: 92px;
+    height: 92px;
+    font-size: 1.9rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), inset 0 2px 2px rgba(255, 255, 255, 0.5);
+    border: 2.5px solid rgba(255, 255, 255, 0.35);
+}
+
+.apple-contact-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.apple-contact-name-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.apple-contact-name {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--apple-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: -0.015em;
+}
+
+.apple-contact-subtitle {
+    font-size: 0.78rem;
+    color: var(--apple-text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+}
+
+.apple-contact-tag {
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--apple-input-bg);
+    border: 1px solid var(--liquid-glass-border);
+    color: var(--apple-text-muted);
+    letter-spacing: 0.02em;
+}
+.apple-contact-tag.Work { background: var(--apple-blue-subtle); color: var(--apple-blue); border-color: rgba(0, 113, 227, 0.4); }
+.apple-contact-tag.VIP { background: var(--apple-gold-subtle); color: var(--apple-yellow); border-color: rgba(255, 214, 10, 0.4); }
+.apple-contact-tag.Family { background: var(--apple-green-subtle); color: var(--apple-green); border-color: rgba(48, 209, 88, 0.4); }
+.apple-contact-tag.Friends { background: var(--apple-orange-subtle); color: var(--apple-orange); border-color: rgba(255, 159, 10, 0.4); }
+
+.apple-fav-star-btn {
+    background: transparent;
+    border: none;
+    color: var(--apple-text-muted);
+    cursor: pointer;
+    display: flex;
+    padding: 4px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+.apple-fav-star-btn:hover {
+    color: var(--apple-yellow);
+    transform: scale(1.2);
+}
+.apple-fav-star-btn.is-fav {
+    color: var(--apple-yellow);
+    filter: drop-shadow(0 0 6px rgba(255, 214, 10, 0.5));
+}
+
+/* --------------------------------------------------------------------------
+   7. Right Column: Selected Contact Details (Liquid Glass Pane)
+   -------------------------------------------------------------------------- */
+.apple-detail-pane {
+    background: var(--liquid-glass-card);
+    backdrop-filter: var(--liquid-glass-blur);
+    -webkit-backdrop-filter: var(--liquid-glass-blur);
+    border: 1px solid var(--liquid-glass-border);
+    box-shadow: var(--liquid-glass-specular), var(--apple-shadow-glass);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 640px;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Liquid Profile Hero */
+.apple-detail-hero {
+    padding: 40px 32px 28px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 100%);
+    border-bottom: 1px solid var(--liquid-glass-border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.apple-detail-hero-top {
+    position: absolute;
+    top: 20px;
+    left: 24px;
+    right: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.apple-back-btn {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    background: var(--apple-input-bg);
+    border: 1px solid var(--liquid-glass-border);
+    box-shadow: var(--liquid-glass-specular-subtle);
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    color: var(--apple-blue);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.apple-detail-avatar-wrap {
+    margin-bottom: 18px;
+    position: relative;
+}
+
+.apple-detail-fav-badge {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    background: var(--liquid-glass-card);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(12px);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--apple-yellow);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.apple-detail-fullname {
+    font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+    font-weight: 800;
+    color: var(--apple-text);
+    letter-spacing: -0.03em;
+    margin-bottom: 6px;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+}
+
+.apple-detail-subtitle {
+    font-size: 1.1rem;
+    color: var(--apple-text-secondary);
+    font-weight: 400;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.apple-detail-pill-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.apple-owner-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    padding: 4px 12px;
+    background: var(--apple-input-bg);
+    border: 1px solid var(--liquid-glass-border);
+    box-shadow: var(--liquid-glass-specular-subtle);
+    border-radius: var(--radius-pill);
+    color: var(--apple-text-muted);
+}
+.apple-owner-badge strong {
+    color: var(--apple-text);
+}
+
+/* Liquid Action Toolbar */
+.apple-action-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 720px;
+    margin-top: 6px;
+}
+
+.apple-action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 16px;
+    min-width: 76px;
+    background: var(--liquid-glass-card);
+    border: 1px solid var(--liquid-glass-border);
+    box-shadow: var(--liquid-glass-specular-subtle), var(--apple-shadow-sm);
+    border-radius: var(--radius-md);
+    color: var(--apple-blue);
+    font-size: 0.74rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.apple-action-btn:hover {
+    background: var(--apple-blue);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0, 113, 227, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+.apple-action-btn.action-danger {
+    color: var(--apple-red);
+}
+.apple-action-btn.action-danger:hover {
+    background: var(--apple-red);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 10px 24px rgba(255, 69, 58, 0.5);
+}
+
+.apple-action-icon-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--apple-input-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+.apple-action-btn:hover .apple-action-icon-circle {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* Detail Content Cards */
+.apple-detail-body {
+    padding: 30px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    overflow-y: auto;
+}
+
+.apple-card-section {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--liquid-glass-border);
+    box-shadow: var(--liquid-glass-specular-subtle);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.apple-card-section:hover {
+    border-color: var(--liquid-glass-border-hover);
+}
+
+.apple-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.apple-section-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--apple-text-muted);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.apple-info-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.apple-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--liquid-glass-border);
+}
+.apple-info-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.apple-info-label {
+    font-size: 0.82rem;
+    color: var(--apple-text-secondary);
+    min-width: 100px;
+}
+
+.apple-info-value {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--apple-text);
+    text-align: right;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    word-break: break-word;
+}
+.apple-info-value a {
+    color: var(--apple-blue);
+    text-decoration: none;
+}
+.apple-info-value a:hover {
+    text-decoration: underline;
+}
+
+.apple-mini-btn {
+    background: var(--apple-input-bg);
+    border: 1px solid var(--liquid-glass-border);
+    box-shadow: var(--liquid-glass-specular-subtle);
+    border-radius: var(--radius-pill);
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    color: var(--apple-text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s ease;
+}
+.apple-mini-btn:hover {
+    background: var(--liquid-glass-card-hover);
+    color: var(--apple-text);
+    border-color: var(--apple-blue);
+    transform: scale(1.05);
+}
+
+/* Liquid Amber Notes Card */
+.apple-notes-card {
+    background: rgba(255, 214, 10, 0.07);
+    border: 1px solid rgba(255, 214, 10, 0.28);
+    box-shadow: inset 0 1px 1px rgba(255, 214, 10, 0.3);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+}
+.apple-notes-card .apple-section-title {
+    color: var(--apple-yellow);
+}
+.apple-notes-content {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--apple-text);
+    white-space: pre-line;
+    margin-top: 8px;
+}
+
+/* Empty Selection State */
+.apple-empty-detail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 90px 24px;
+    height: 100%;
+    color: var(--apple-text-secondary);
+}
+
+.apple-empty-icon {
+    font-size: 4.5rem;
+    margin-bottom: 18px;
+    filter: drop-shadow(0 8px 24px rgba(0, 113, 227, 0.3));
+}
+
+.apple-empty-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--apple-text);
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+}
+
+.apple-empty-desc {
+    font-size: 0.96rem;
+    max-width: 380px;
+    line-height: 1.55;
+    margin-bottom: 26px;
+}
+
+/* --------------------------------------------------------------------------
+   8. Liquid Modals & Sheets (macOS Style)
+   -------------------------------------------------------------------------- */
+.apple-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 2000;
+    animation: appleFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.apple-modal-sheet {
+    background: var(--liquid-glass-card);
+    backdrop-filter: var(--liquid-glass-blur);
+    -webkit-backdrop-filter: var(--liquid-glass-blur);
+    border: 1px solid var(--liquid-glass-border-hover);
+    border-radius: var(--radius-xl);
+    width: 100%;
+    max-width: 620px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--liquid-glass-specular), var(--apple-shadow-lg);
+    overflow: hidden;
+    animation: appleScaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.apple-modal-header {
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--liquid-glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.apple-modal-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--apple-text);
+    letter-spacing: -0.02em;
+}
+
+.apple-modal-body {
+    padding: 26px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.apple-modal-footer {
+    padding: 18px 26px;
+    border-top: 1px solid var(--liquid-glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    background: rgba(0, 0, 0, 0.15);
+}
+
+/* Liquid Form Controls */
+.apple-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.apple-form-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--apple-text-secondary);
+    letter-spacing: -0.01em;
+}
+
+.apple-form-input, .apple-form-select, .apple-form-textarea {
+    width: 100%;
+    padding: 11px 16px;
+    background: var(--apple-input-bg);
+    border: 1px solid var(--liquid-glass-border);
+    box-shadow: var(--liquid-glass-specular-subtle);
+    border-radius: var(--radius-sm);
+    color: var(--apple-text);
+    font-family: var(--apple-font);
+    font-size: 0.92rem;
+    outline: none;
+    transition: all 0.22s ease;
+}
+.apple-form-input:focus, .apple-form-select:focus, .apple-form-textarea:focus {
+    border-color: var(--apple-blue);
+    box-shadow: 0 0 0 3.5px var(--apple-input-focus), var(--liquid-glass-specular-subtle);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.apple-form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+/* Avatar Swatch Grid */
+.apple-color-picker-grid {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+
+.apple-color-swatch {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.apple-color-swatch:hover {
+    transform: scale(1.2);
+}
+.apple-color-swatch.active {
+    border-color: #ffffff;
+    box-shadow: 0 0 0 3px var(--apple-blue);
+    transform: scale(1.2);
+}
+
+/* QR Code Modal Box */
+.apple-qrcode-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: #ffffff;
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    margin: 12px auto 14px;
+    min-width: 220px;
+    min-height: 220px;
+}
+
+.apple-qrcode-box canvas,
+.apple-qr-image {
+    display: block;
+    width: 220px;
+    height: 220px;
+    max-width: 100%;
+    border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   9. Apple Dynamic Island Notification Toasts (Liquid Glass)
+   -------------------------------------------------------------------------- */
+.apple-toast-container {
+    position: fixed;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.apple-toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(18, 26, 42, 0.88);
+    backdrop-filter: blur(28px) saturate(200%);
+    -webkit-backdrop-filter: blur(28px) saturate(200%);
+    border: 1px solid var(--liquid-glass-border-hover);
+    box-shadow: var(--liquid-glass-specular), var(--apple-shadow-lg);
+    color: #ffffff;
+    padding: 11px 22px;
+    border-radius: var(--radius-pill);
+    font-size: 0.86rem;
+    font-weight: 500;
+    animation: appleToastSlideDown 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: auto;
+}
+[data-theme="light"] .apple-toast {
+    background: rgba(255, 255, 255, 0.88);
+    color: #111827;
+}
+
+/* --------------------------------------------------------------------------
+   10. QR Code Box (Liquid Glass)
+   -------------------------------------------------------------------------- */
+.apple-qrcode-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    margin: 12px auto;
+    width: fit-content;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3);
+}
+
+.apple-qrcode-box canvas {
+    border-radius: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   11. Initial Loader
+   -------------------------------------------------------------------------- */
+.apple-initial-loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    gap: 18px;
+    color: var(--apple-text-secondary);
+    position: relative;
+    z-index: 10;
+}
+
+.apple-loader-logo {
+    font-size: 3.5rem;
+    color: var(--apple-text);
+    animation: applePulse 2s infinite ease-in-out;
+    filter: drop-shadow(0 0 20px rgba(0, 113, 227, 0.6));
+}
+
+.apple-loader-spinner {
+    width: 26px;
+    height: 26px;
+    border: 2.5px solid var(--liquid-glass-border);
+    border-top-color: var(--apple-blue);
+    border-radius: 50%;
+    animation: appleSpin 0.8s linear infinite;
+}
+
+/* --------------------------------------------------------------------------
+   12. Animations
+   -------------------------------------------------------------------------- */
+@keyframes appleFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes appleScaleUp {
+    from { opacity: 0; transform: scale(0.94) translateY(12px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes appleToastSlideDown {
+    from { opacity: 0; transform: translateY(-20px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes appleSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes applePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.95); }
+}
+
+/* --------------------------------------------------------------------------
+   14. Authentication Screen & User Navbar Profile (Liquid Glass)
+   -------------------------------------------------------------------------- */
+.apple-user-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px 4px 6px;
+    background: var(--liquid-glass-card);
+    backdrop-filter: var(--liquid-glass-blur);
+    -webkit-backdrop-filter: var(--liquid-glass-blur);
+    border: 1px solid var(--liquid-glass-border);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--liquid-glass-specular-subtle);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--apple-text);
+}
+
+.apple-user-avatar-mini {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--apple-blue);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.apple-user-name-text {
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.apple-signout-btn {
+    color: var(--apple-red);
+}
+.apple-signout-btn:hover {
+    background: var(--apple-red-subtle);
+    border-color: var(--apple-red);
+    color: var(--apple-red);
+}
+
+/* Apple Auth Page */
+.apple-auth-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+}
+
+.apple-auth-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 32px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.apple-auth-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 20px 60px;
+}
+
+.apple-auth-card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--liquid-glass-card);
+    backdrop-filter: var(--liquid-glass-blur);
+    -webkit-backdrop-filter: var(--liquid-glass-blur);
+    border: 1px solid var(--liquid-glass-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--liquid-glass-specular), var(--apple-shadow-lg);
+    padding: 38px 32px;
+    animation: appleScaleUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.apple-auth-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.apple-auth-icon-circle {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--apple-blue-subtle);
+    color: var(--apple-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    border: 1px solid rgba(0, 113, 227, 0.4);
+    box-shadow: 0 0 24px rgba(0, 113, 227, 0.25);
+}
+
+.apple-auth-title {
+    font-family: var(--retro-font);
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    color: var(--apple-text);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.apple-auth-subtitle {
+    font-size: 0.82rem;
+    color: var(--apple-text-secondary);
+    line-height: 1.5;
+}
+
+.apple-auth-tab-bar {
+    display: flex;
+    background: var(--apple-input-bg);
+    padding: 4px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--liquid-glass-border);
+    margin-bottom: 22px;
+    gap: 4px;
+}
+
+.apple-auth-tab {
+    flex: 1;
+    padding: 8px 14px;
+    border: none;
+    background: transparent;
+    color: var(--apple-text-secondary);
+    font-size: 0.82rem;
+    font-weight: 500;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.apple-auth-tab.active {
+    background: var(--liquid-glass-card-hover);
+    color: var(--apple-text);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.apple-auth-error-banner {
+    padding: 10px 14px;
+    background: var(--apple-red-subtle);
+    border: 1px solid var(--apple-red);
+    border-radius: var(--radius-sm);
+    color: var(--apple-red);
+    font-size: 0.8rem;
+    margin-bottom: 18px;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.apple-auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.apple-auth-submit-btn {
+    width: 100%;
+    padding: 13px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+.apple-auth-footer-switch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: var(--apple-text-muted);
+    margin-top: 10px;
+}
+
+.apple-auth-link-btn {
+    background: transparent;
+    border: none;
+    color: var(--apple-blue);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.apple-auth-link-btn:hover {
+    color: var(--apple-blue-hover);
+}
+
+/* --------------------------------------------------------------------------
+   15. Comprehensive Mobile Responsive Optimizations (iOS / Android / Tablets)
+   -------------------------------------------------------------------------- */
+@keyframes appleSlideUpDrawer {
+    from { transform: translateY(100%); opacity: 0.5; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Base Mobile Touch Target & Safe Area Support */
+@supports (padding-top: env(safe-area-inset-top)) {
+    .apple-globalnav-inner {
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+    }
+}
+
+/* Tablet & Smaller Screens (< 960px) */
+@media (max-width: 960px) {
+    .apple-split-view {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .apple-sidebar-pane {
+        height: auto;
+        max-height: none;
+        position: static;
+    }
+
+    .apple-nav-links {
+        display: none;
+    }
+
+    .apple-auth-card {
+        padding: 28px 20px;
+    }
+}
+
+/* Smartphone Screens (< 768px) */
+@media (max-width: 768px) {
+    /* Global Navigation */
+    .apple-globalnav {
+        padding: 8px 12px;
+    }
+
+    .apple-globalnav-inner {
+        padding: 0;
+    }
+
+    .apple-logo-title {
+        font-size: 0.95rem;
+    }
+
+    .apple-user-badge-pill {
+        padding: 3px 8px 3px 4px;
+        font-size: 0.72rem;
+    }
+
+    .apple-user-name-text {
+        max-width: 65px;
+    }
+
+    .apple-nav-badge-pill {
+        display: none;
+    }
+
+    .apple-nav-right {
+        gap: 6px;
+    }
+
+    /* Hero Banner Mobile Scaling */
+    .apple-hero-section {
+        padding: 24px 16px 20px;
+        margin-bottom: 12px;
+    }
+
+    .apple-hero-headline {
+        font-size: clamp(1.2rem, 5.5vw, 1.8rem) !important;
+        letter-spacing: 0.02em;
+    }
+
+    .apple-hero-subheadline {
+        font-size: 0.8rem;
+        margin-bottom: 16px;
+    }
+
+    .apple-hero-actions {
+        flex-direction: column;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .apple-hero-actions .apple-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 12px;
+    }
+
+    /* Stats Strip Horizontal Scroll */
+    .apple-stats-strip {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+        justify-content: flex-start;
+        gap: 8px;
+    }
+    .apple-stats-strip::-webkit-scrollbar {
+        display: none;
+    }
+
+    .apple-stat-item {
+        flex-shrink: 0;
+        padding: 4px 10px;
+    }
+
+    /* Main Container & Master-Detail Toggle */
+    .apple-main-container {
+        padding: 0 12px 32px;
+    }
+
+    .apple-sidebar-pane.mobile-hidden,
+    .apple-detail-pane.mobile-hidden {
+        display: none !important;
+    }
+
+    .apple-sidebar-pane {
+        padding: 16px 14px;
+        border-radius: var(--radius-lg);
+    }
+
+    /* Segmented Bar Smooth Horizontal Swipe */
+    .apple-segmented-bar {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+    }
+    .apple-segmented-bar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .apple-segment-pill {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    /* Contact Row Touch-Friendly */
+    .apple-contact-row {
+        padding: 12px 10px;
+        min-height: 60px;
+    }
+
+    .apple-contact-name {
+        font-size: 0.9rem;
+    }
+
+    /* Contact Detail View Mobile */
+    .apple-detail-pane {
+        padding: 18px 14px;
+        border-radius: var(--radius-lg);
+        animation: appleFadeIn 0.25s ease-out;
+    }
+
+    .apple-back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        background: var(--liquid-glass-card-hover);
+        border: 1px solid var(--liquid-glass-border);
+        border-radius: var(--radius-pill);
+        color: var(--apple-blue);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .apple-detail-fullname {
+        font-size: 1.35rem;
+    }
+
+    /* Quick Action Toolbar Mobile 4-Column Grid */
+    .apple-action-toolbar {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        width: 100%;
+        margin-top: 14px;
+    }
+
+    .apple-action-btn {
+        width: 100%;
+        padding: 8px 2px;
+        min-height: 52px;
+    }
+
+    .apple-action-icon-circle {
+        width: 38px;
+        height: 38px;
+    }
+
+    .apple-action-btn span {
+        font-size: 0.65rem;
+    }
+
+    .apple-info-rows {
+        gap: 8px;
+    }
+
+    .apple-info-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 8px 0;
+    }
+
+    .apple-info-value {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    /* Inputs: Prevent iOS Auto Zoom (min 16px) */
+    .apple-form-input,
+    .apple-search-input,
+    .apple-mini-btn,
+    select {
+        font-size: 16px !important;
+    }
+
+    .apple-form-row-2 {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* Modals as iOS Bottom Sheet Drawers */
+    .apple-modal-overlay {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .apple-modal-sheet {
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 24px 24px 0 0 !important;
+        max-height: 88vh !important;
+        padding: 24px 18px max(24px, env(safe-area-inset-bottom, 24px)) !important;
+        animation: appleSlideUpDrawer 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+
+    .apple-modal-footer {
+        flex-direction: column-reverse;
+        gap: 8px;
+    }
+
+    .apple-modal-footer .apple-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Auth Screen Mobile */
+    .apple-auth-nav {
+        padding: 14px 16px;
+    }
+
+    .apple-auth-container {
+        padding: 10px 14px 40px;
+    }
+
+    .apple-auth-card {
+        padding: 24px 16px;
+        border-radius: var(--radius-lg);
+    }
+
+    .apple-auth-title {
+        font-size: 1.05rem;
+    }
+}
+
+</style>
+
+    <!-- React 18 & Babel via CDN for seamless zero-build execution -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Canvas Confetti for burst animations -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    
+    <!-- QR Code Generator for vCard Sharing -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</head>
+<body>
+    <!-- Apple Monochromatic Backdrop (Black / White) -->
+    <div class="apple-liquid-backdrop">
+        <div class="liquid-orb orb-monochrome-1"></div>
+        <div class="liquid-orb orb-monochrome-2"></div>
+    </div>
+
+    <!-- React Application Mount Point -->
+    <div id="root">
+        <div class="apple-initial-loader">
+            <div class="apple-loader-logo"></div>
+            <div class="apple-loader-spinner"></div>
+            <p>Loading Contacts...</p>
+        </div>
+    </div>
+
+    <!-- Main React App Script (JSX Transpiled by Babel) -->
+    <script type="text/babel">
+
+// Automatic Standalone / Vercel LocalStorage Fallback Seed
+const DEFAULT_INITIAL_CONTACTS = [
+    {
+        id: 1,
+        name: "Aria Montgomery",
+        first_name: "Aria",
+        last_name: "Montgomery",
+        initials: "AM",
+        phone: "+1 (555) 234-5678",
+        secondary_phone: "+1 (555) 876-5432",
+        email: "aria.montgomery@apple-design.io",
+        company: "Apple Design Studio",
+        job_title: "Principal Human Interface Designer",
+        owner_name: "Apple Executive Vault",
+        category: "Work",
+        avatar_color: "linear-gradient(135deg, #0071E3, #42A5F5)",
+        avatar_preset: "avatar-1",
+        address: "1 Apple Park Way, Cupertino, CA 95014",
+        website: "https://aria.design",
+        notes: "Lead collaborator on Apple Liquid Motion and SF Pro Design Tokens.",
+        is_favorite: true,
+        created_at: "2026-08-14T10:00:00Z"
+    },
+    {
+        id: 2,
+        name: "Alexander Vance",
+        first_name: "Alexander",
+        last_name: "Vance",
+        initials: "AV",
+        phone: "+1 (555) 345-6789",
+        email: "alex.vance@silicon-m.tech",
+        company: "Apple Silicon Lab",
+        job_title: "Lead Neural Engine Architect",
+        owner_name: "Apple Executive Vault",
+        category: "Work",
+        avatar_color: "linear-gradient(135deg, #1C1C1E, #3A3A3C)",
+        avatar_preset: "avatar-2",
+        address: "Infinite Loop 1, Cupertino, CA",
+        website: "https://silicon-m.tech",
+        notes: "Architect behind ultra low-power on-device machine intelligence.",
+        is_favorite: true,
+        created_at: "2026-08-14T10:05:00Z"
+    },
+    {
+        id: 3,
+        name: "Beatriz Silva",
+        first_name: "Beatriz",
+        last_name: "Silva",
+        initials: "BS",
+        phone: "+1 (555) 456-7890",
+        email: "beatriz.silva@apple-environment.org",
+        company: "Apple Environmental Initiatives",
+        job_title: "VP of 2030 Carbon Neutrality",
+        owner_name: "Apple Executive Vault",
+        category: "VIP",
+        avatar_color: "linear-gradient(135deg, #34C759, #30D158)",
+        avatar_preset: "avatar-3",
+        address: "52 Horizon Blvd, Austin, TX",
+        website: "https://apple.com/environment",
+        notes: "Keynote speaker on 100% recycled aluminum and zero waste supply chains.",
+        is_favorite: true,
+        created_at: "2026-08-14T10:10:00Z"
+    },
+    {
+        id: 4,
+        name: "Craig Federighi",
+        first_name: "Craig",
+        last_name: "Federighi",
+        initials: "CF",
+        phone: "+1 (408) 996-1010",
+        secondary_phone: "+1 (408) 974-2042",
+        email: "craig@apple.com",
+        company: "Apple Inc.",
+        job_title: "SVP Software Engineering",
+        owner_name: "Apple Executive Vault",
+        category: "VIP",
+        avatar_color: "linear-gradient(135deg, #0071E3, #42A5F5)",
+        avatar_preset: "avatar-1",
+        address: "1 Apple Park Way, Cupertino, CA",
+        website: "https://apple.com",
+        notes: "Hair Force One - visionOS, iOS and macOS engineering.",
+        is_favorite: true,
+        created_at: "2026-08-14T10:15:00Z"
+    },
+    {
+        id: 5,
+        name: "Tim Cook",
+        first_name: "Tim",
+        last_name: "Cook",
+        initials: "TC",
+        phone: "+1 (408) 996-1000",
+        email: "tcook@apple.com",
+        company: "Apple Inc.",
+        job_title: "Chief Executive Officer",
+        owner_name: "Apple Executive Vault",
+        category: "VIP",
+        avatar_color: "linear-gradient(135deg, #FF9500, #FFCC00)",
+        avatar_preset: "avatar-2",
+        address: "1 Apple Park Way, Cupertino, CA",
+        website: "https://apple.com/leadership",
+        notes: "CEO of Apple Inc. Good morning!",
+        is_favorite: true,
+        created_at: "2026-08-14T10:20:00Z"
+    },
+    {
+        id: 6,
+        name: "Jony Ive",
+        first_name: "Jony",
+        last_name: "Ive",
+        initials: "JI",
+        phone: "+1 (415) 555-0199",
+        email: "jony@lovefrom.com",
+        company: "LoveFrom",
+        job_title: "Founder & Legendary Designer",
+        owner_name: "Apple Executive Vault",
+        category: "VIP",
+        avatar_color: "linear-gradient(135deg, #8E8E93, #636366)",
+        avatar_preset: "avatar-4",
+        address: "San Francisco, CA",
+        website: "https://lovefrom.com",
+        notes: "Design icon and creator of the modern Apple industrial aesthetic.",
+        is_favorite: true,
+        created_at: "2026-08-14T10:25:00Z"
+    }
+];
+
+if (!localStorage.getItem('apple_contacts')) {
+    localStorage.setItem('apple_contacts', JSON.stringify(DEFAULT_INITIAL_CONTACTS));
+}
+
+const { useState, useEffect, useMemo, useRef, useCallback } = React;
+
+// Apple-inspired Monochromatic and Radiant Finishes (No Purple)
+const AVATAR_GRADIENTS = [
+    'linear-gradient(135deg, #0071E3, #42A5F5)', // Apple Blue
+    'linear-gradient(135deg, #1C1C1E, #3A3A3C)', // Space Gray / Graphite
+    'linear-gradient(135deg, #34C759, #30D158)', // Apple Emerald
+    'linear-gradient(135deg, #FF9500, #FF3B30)', // Sunset Flame
+    'linear-gradient(135deg, #FF2D55, #FF375F)', // Apple Crimson
+    'linear-gradient(135deg, #5AC8FA, #0071E3)', // Apple Cyan / Glacier
+    'linear-gradient(135deg, #FF9500, #FFCC00)', // Apple Gold
+    'linear-gradient(135deg, #48484A, #111827)', // Titanium Obsidian
+    'linear-gradient(135deg, #8E8E93, #636366)', // Platinum / Aluminum
+    'linear-gradient(135deg, #10B981, #06B6D4)', // Seafoam Teal
+    'linear-gradient(135deg, #D97706, #B45309)', // Amber Warmth
+    'linear-gradient(135deg, #0284C7, #0369A1)'  // Deep Pacific Blue
+];
+
+
+const CATEGORIES = ['All', 'Favorites', 'Work', 'VIP', 'Family', 'Friends', 'Other'];
+
+// Apple-style Minimal SVG Icons
+const Icons = {
+    Apple: () => <span style={{ fontSize: '1.25rem', lineHeight: 1 }}></span>,
+    Search: () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>,
+    Plus: () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>,
+    Phone: () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>,
+    Mail: () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>,
+    Message: () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>,
+    Building: () => <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="9" y1="22" x2="9" y2="22.01"/><line x1="15" y1="22" x2="15" y2="22.01"/><line x1="9" y1="18" x2="9" y2="18.01"/><line x1="15" y1="18" x2="15" y2="18.01"/><line x1="9" y1="14" x2="9" y2="14.01"/><line x1="15" y1="14" x2="15" y2="14.01"/><line x1="9" y1="10" x2="9" y2="10.01"/><line x1="15" y1="10" x2="15" y2="10.01"/><line x1="9" y1="6" x2="9" y2="6.01"/><line x1="15" y1="6" x2="15" y2="6.01"/></svg>,
+    Star: ({ filled }) => (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+    ),
+    Edit: () => <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>,
+    Trash: () => <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>,
+    Copy: () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>,
+    QrCode: () => <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>,
+    Sun: () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>,
+    Moon: () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>,
+    Close: () => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>,
+    Download: () => <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>,
+    Sparkles: () => <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>,
+    MapPin: () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>,
+    Globe: () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>,
+    User: () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>,
+    Lock: () => <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>,
+    LogOut: () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>,
+    ChevronLeft: () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="15 18 9 12 15 6"/></svg>,
+    Check: () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+};
+
+// Main App Component
+function App() {
+    const [currentUser, setCurrentUser] = useState(null);
+    const [authLoading, setAuthLoading] = useState(true);
+    const [contacts, setContacts] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [searchQuery, setSearchQuery] = useState('');
+    const [selectedCategory, setSelectedCategory] = useState('All');
+    const [sortBy, setSortBy] = useState('name_asc');
+    const [theme, setTheme] = useState(localStorage.getItem('apple_theme') || 'dark');
+    const [stats, setStats] = useState({ total: 0, favorites: 0, categories: {} });
+    
+    // Master-detail selection
+    const [selectedContactId, setSelectedContactId] = useState(null);
+    const [showMobileDetail, setShowMobileDetail] = useState(false);
+
+    // Modals
+    const [modalMode, setModalMode] = useState(null); // 'add' | 'edit' | 'delete' | 'qr' | null
+    const [editingContact, setEditingContact] = useState(null);
+    const [toasts, setToasts] = useState([]);
+
+    const searchInputRef = useRef(null);
+
+    // Apply theme
+    useEffect(() => {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('apple_theme', theme);
+    }, [theme]);
+
+    const toggleTheme = () => {
+        setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+    };
+
+    // Toast alert dispatcher
+    const addToast = (message, type = 'info') => {
+        const id = Date.now();
+        setToasts(prev => [...prev, { id, message, type }]);
+        setTimeout(() => {
+            setToasts(prev => prev.filter(t => t.id !== id));
+        }, 3200);
+    };
+
+    // Check current authenticated user session
+    const fetchCurrentUser = async () => {
+        try {
+            setAuthLoading(true);
+            const res = await fetch('/api/auth/me/');
+            if (res.ok) {
+                const data = await res.json();
+                if (data.isAuthenticated && data.user) {
+                    setCurrentUser(data.user);
+                } else {
+                    setCurrentUser(null);
+                }
+            }
+        } catch (err) {
+            console.error('Auth check error:', err);
+        } finally {
+            setAuthLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchCurrentUser();
+    }, []);
+
+    // Logout handler
+    const handleLogout = async () => {
+        try {
+            const res = await fetch('/api/auth/logout/', { method: 'POST' });
+            if (res.ok) {
+                setCurrentUser(null);
+                addToast('Signed out of vault successfully', 'info');
+                setContacts([]);
+                setStats({ total: 0, favorites: 0, categories: {} });
+                setSelectedContactId(null);
+            }
+        } catch (err) {
+            console.error('Logout error:', err);
+        }
+    };
+
+    // Fetch contacts from Django API
+    const fetchContacts = useCallback(async (preserveSelection = true) => {
+        if (!currentUser) return;
+        try {
+            setLoading(true);
+            const params = new URLSearchParams();
+            if (searchQuery) params.append('q', searchQuery);
+            if (selectedCategory && selectedCategory !== 'All') params.append('category', selectedCategory);
+            if (sortBy) params.append('sort', sortBy);
+
+            const [contactsRes, statsRes] = await Promise.all([
+                fetch(`/api/contacts/?${params.toString()}`),
+                fetch('/api/contacts/stats/')
+            ]);
+
+            if (contactsRes.ok && statsRes.ok) {
+                const contactsData = await contactsRes.json();
+                const statsData = await statsRes.json();
+                setContacts(contactsData);
+                setStats(statsData);
+
+                // Auto-select first contact if none or invalid
+                if (contactsData.length > 0) {
+                    if (!preserveSelection || !selectedContactId || !contactsData.find(c => c.id === selectedContactId)) {
+                        setSelectedContactId(contactsData[0].id);
+                    }
+                } else {
+                    setSelectedContactId(null);
+                }
+            }
+        } catch (err) {
+            console.error('Error fetching contacts:', err);
+            addToast('Could not load contacts from server.', 'danger');
+        } finally {
+            setLoading(false);
+        }
+    }, [currentUser, searchQuery, selectedCategory, sortBy, selectedContactId]);
+
+    useEffect(() => {
+        if (currentUser) {
+            fetchContacts(false);
+        }
+    }, [currentUser, searchQuery, selectedCategory, sortBy]);
+
+    // Active selected contact object
+    const selectedContact = useMemo(() => {
+        return contacts.find(c => c.id === selectedContactId) || null;
+    }, [contacts, selectedContactId]);
+
+    // Group contacts alphabetically (A-Z)
+    const groupedContacts = useMemo(() => {
+        const groups = {};
+        contacts.forEach(contact => {
+            const displayName = contact.name || contact.full_name || contact.first_name || '?';
+            const firstLetter = displayName.trim().charAt(0).toUpperCase();
+            const key = /[A-Z]/.test(firstLetter) ? firstLetter : '#';
+            if (!groups[key]) groups[key] = [];
+            groups[key].push(contact);
+        });
+
+        return Object.keys(groups)
+            .sort((a, b) => {
+                if (a === '#') return 1;
+                if (b === '#') return -1;
+                return a.localeCompare(b);
+            })
+            .map(letter => ({
+                letter,
+                items: groups[letter]
+            }));
+    }, [contacts]);
+
+    // Keyboard Shortcuts
+    useEffect(() => {
+        const handleKeyDown = (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                e.preventDefault();
+                searchInputRef.current?.focus();
+            } else if (e.key === '/' && document.activeElement !== searchInputRef.current && !modalMode) {
+                e.preventDefault();
+                searchInputRef.current?.focus();
+            } else if (e.key === 'Escape') {
+                if (modalMode) {
+                    setModalMode(null);
+                }
+            } else if ((e.key === 'n' || e.key === 'N') && !modalMode && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+                e.preventDefault();
+                setEditingContact(null);
+                setModalMode('add');
+            } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !modalMode && document.activeElement.tagName !== 'INPUT') {
+                e.preventDefault();
+                if (contacts.length === 0) return;
+                const currentIndex = contacts.findIndex(c => c.id === selectedContactId);
+                let nextIndex = 0;
+                if (e.key === 'ArrowDown') {
+                    nextIndex = currentIndex < contacts.length - 1 ? currentIndex + 1 : 0;
+                } else {
+                    nextIndex = currentIndex > 0 ? currentIndex - 1 : contacts.length - 1;
+                }
+                setSelectedContactId(contacts[nextIndex].id);
+            }
+        };
+
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [modalMode, contacts, selectedContactId]);
+
+    // Toggle Favorite Action
+    const handleToggleFavorite = async (e, contact) => {
+        if (e) e.stopPropagation();
+        try {
+            const res = await fetch(`/api/contacts/${contact.id}/favorite/`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            });
+            if (res.ok) {
+                const data = await res.json();
+                setContacts(prev => prev.map(c => c.id === contact.id ? { ...c, is_favorite: data.is_favorite } : c));
+                if (data.is_favorite && window.confetti) {
+                    window.confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
+                }
+                addToast(data.is_favorite ? `Added ${contact.name || contact.full_name} to Favorites` : `Removed from Favorites`, 'info');
+                // Refresh stats
+                fetch('/api/contacts/stats/').then(r => r.json()).then(s => setStats(s)).catch(() => {});
+            }
+        } catch (err) {
+            console.error('Favorite error:', err);
+        }
+    };
+
+    // Seed Sample Data
+    const handleSeedData = async () => {
+        try {
+            const res = await fetch('/api/contacts/seed/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ mode: 'replace' })
+            });
+            if (res.ok) {
+                const data = await res.json();
+                if (window.confetti) {
+                    window.confetti({ particleCount: 70, spread: 80, origin: { y: 0.6 } });
+                }
+                addToast(`Seeded ${data.count} Apple executive contacts`, 'success');
+                fetchContacts(false);
+            }
+        } catch (err) {
+            console.error('Seed error:', err);
+            addToast('Failed to seed contacts', 'danger');
+        }
+    };
+
+    // Delete Contact
+    const handleDeleteContact = async () => {
+        if (!selectedContact) return;
+        try {
+            const res = await fetch(`/api/contacts/${selectedContact.id}/`, {
+                method: 'DELETE'
+            });
+            if (res.ok) {
+                addToast(`Deleted ${selectedContact.name || selectedContact.full_name}`, 'info');
+                setModalMode(null);
+                fetchContacts(false);
+            }
+        } catch (err) {
+            console.error('Delete error:', err);
+            addToast('Error deleting contact', 'danger');
+        }
+    };
+
+    // Export vCard single or all
+    const exportVCard = (contact) => {
+        const c = contact || selectedContact;
+        if (!c) return;
+        const displayName = c.name || c.full_name || `${c.first_name} ${c.last_name}`.trim();
+        const vcardData = [
+            'BEGIN:VCARD',
+            'VERSION:3.0',
+            `FN:${displayName}`,
+            `N:${c.last_name || ''};${c.first_name || ''};;;`,
+            `TEL;TYPE=CELL:${c.phone || ''}`,
+            c.secondary_phone ? `TEL;TYPE=WORK:${c.secondary_phone}` : '',
+            c.email ? `EMAIL;TYPE=INTERNET:${c.email}` : '',
+            c.company ? `ORG:${c.company}` : '',
+            c.job_title ? `TITLE:${c.job_title}` : '',
+            c.address ? `ADR;TYPE=HOME:;;${c.address};;;;` : '',
+            c.website ? `URL:${c.website}` : '',
+            c.notes ? `NOTE:${c.notes.replace(/\n/g, '\\n')}` : '',
+            'END:VCARD'
+        ].filter(Boolean).join('\n');
+
+        const blob = new Blob([vcardData], { type: 'text/vcard;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', `${displayName.replace(/\s+/g, '_')}.vcf`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        addToast(`Exported ${displayName}.vcf`, 'success');
+    };
+
+    const exportAllVCards = () => {
+        if (contacts.length === 0) return;
+        const allCards = contacts.map(c => {
+            const displayName = c.name || c.full_name || `${c.first_name} ${c.last_name}`.trim();
+            return [
+                'BEGIN:VCARD',
+                'VERSION:3.0',
+                `FN:${displayName}`,
+                `N:${c.last_name || ''};${c.first_name || ''};;;`,
+                `TEL;TYPE=CELL:${c.phone || ''}`,
+                c.secondary_phone ? `TEL;TYPE=WORK:${c.secondary_phone}` : '',
+                c.email ? `EMAIL;TYPE=INTERNET:${c.email}` : '',
+                c.company ? `ORG:${c.company}` : '',
+                c.job_title ? `TITLE:${c.job_title}` : '',
+                c.address ? `ADR;TYPE=HOME:;;${c.address};;;;` : '',
+                c.website ? `URL:${c.website}` : '',
+                c.notes ? `NOTE:${c.notes.replace(/\n/g, '\\n')}` : '',
+                'END:VCARD'
+            ].filter(Boolean).join('\n');
+        }).join('\n\n');
+
+        const blob = new Blob([allCards], { type: 'text/vcard;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', 'Mini_Phonebook_All.vcf');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        addToast(`Exported all ${contacts.length} contacts to vCard`, 'success');
+    };
+
+    // If checking auth state on load
+    if (authLoading) {
+        return (
+            <div className="apple-app-root" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh' }}>
+                <div className="apple-initial-loader">
+                    <div className="apple-loader-logo"></div>
+                    <div className="apple-loader-spinner"></div>
+                    <p style={{ fontFamily: 'var(--mono-font)', fontSize: '0.85rem' }}>Authenticating Vault...</p>
+                </div>
+            </div>
+        );
+    }
+
+    // If not logged in, show Apple Login / Register Gate
+    if (!currentUser) {
+        return (
+            <div className="apple-app-root">
+                <AppleAuthScreen
+                    onAuthSuccess={(user, msg) => {
+                        setCurrentUser(user);
+                        addToast(msg || `Welcome, ${user.display_name}!`, 'success');
+                    }}
+                    addToast={addToast}
+                    theme={theme}
+                    toggleTheme={toggleTheme}
+                />
+                <div className="apple-toast-container">
+                    {toasts.map(toast => (
+                        <div key={toast.id} className="apple-toast">
+                            <span style={{ display: 'flex', alignItems: 'center' }}>
+                                {toast.type === 'success' ? <Icons.Check /> : toast.type === 'danger' ? <Icons.Close /> : <Icons.Sparkles />}
+                            </span>
+                            <span>{toast.message}</span>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        );
+    }
+
+    return (
+        <div className="apple-app-root">
+            {/* 1. Apple Global Navigation Bar */}
+            <header className="apple-globalnav">
+                <div className="apple-globalnav-inner">
+                    <div className="apple-nav-left">
+                        <div className="apple-logo-link" onClick={() => { setSearchQuery(''); setSelectedCategory('All'); }}>
+                            <span className="apple-logo-icon"></span>
+                            <span className="apple-logo-title">mini-phonebook</span>
+                        </div>
+
+                        <nav className="apple-nav-links">
+                            <button className={selectedCategory === 'All' ? 'active' : ''} onClick={() => setSelectedCategory('All')}>All Contacts</button>
+                            <button className={selectedCategory === 'Work' ? 'active' : ''} onClick={() => setSelectedCategory('Work')}>Work</button>
+                            <button className={selectedCategory === 'VIP' ? 'active' : ''} onClick={() => setSelectedCategory('VIP')}>VIP</button>
+                            <button className={selectedCategory === 'Favorites' ? 'active' : ''} onClick={() => setSelectedCategory('Favorites')}>Favorites</button>
+                            <button className={selectedCategory === 'Family' ? 'active' : ''} onClick={() => setSelectedCategory('Family')}>Family</button>
+                            <button className={selectedCategory === 'Friends' ? 'active' : ''} onClick={() => setSelectedCategory('Friends')}>Friends</button>
+                        </nav>
+                    </div>
+
+                    <div className="apple-nav-right">
+                        <div className="apple-user-badge-pill" title={`Signed in as ${currentUser.username}`}>
+                            <span className="apple-user-avatar-mini">
+                                {currentUser.first_name ? currentUser.first_name[0].toUpperCase() : currentUser.username[0].toUpperCase()}
+                            </span>
+                            <span className="apple-user-name-text">{currentUser.display_name || currentUser.username}</span>
+                        </div>
+
+                        <div className="apple-nav-badge-pill">
+                            <span>Vault:</span>
+                            <strong>{stats.total || contacts.length}</strong>
+                        </div>
+
+                        <button className="apple-nav-btn" onClick={toggleTheme} title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} mode`}>
+                            {theme === 'dark' ? <Icons.Sun /> : <Icons.Moon />}
+                        </button>
+
+                        <button
+                            className="apple-nav-btn apple-signout-btn"
+                            onClick={handleLogout}
+                            title="Sign Out of Private Vault"
+                        >
+                            <Icons.LogOut />
+                        </button>
+
+                        <button
+                            className="apple-btn apple-btn-primary"
+                            style={{ padding: '6px 14px', fontSize: '0.78rem' }}
+                            onClick={() => { setEditingContact(null); setModalMode('add'); }}
+                        >
+                            <Icons.Plus />
+                            <span>New</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            {/* 2. Title Card / Hero Showcase Banner */}
+            <section className="apple-hero-section">
+                <div className="apple-hero-eyebrow">
+                    <Icons.Sparkles />
+                    <span>Private Address Book</span>
+                </div>
+                <h1 className="apple-hero-headline">mini-phonebook</h1>
+                <p className="apple-hero-subheadline">
+                    Welcome back, <strong>{currentUser.display_name || currentUser.username}</strong>. A private, beautifully organized address book for your most important contacts.
+                </p>
+
+                <div className="apple-hero-actions">
+                    <button
+                        className="apple-btn apple-btn-primary"
+                        onClick={() => { setEditingContact(null); setModalMode('add'); }}
+                    >
+                        <Icons.Plus />
+                        <span>Add New Contact</span>
+                    </button>
+                    <button
+                        className="apple-btn apple-btn-secondary"
+                        onClick={handleSeedData}
+                    >
+                        <Icons.Sparkles />
+                        <span>Seed Sample Contacts</span>
+                    </button>
+                    <button
+                        className="apple-btn apple-btn-secondary"
+                        onClick={exportAllVCards}
+                    >
+                        <Icons.Download />
+                        <span>Export All (.vcf)</span>
+                    </button>
+                </div>
+
+                {/* Apple Quick Stats Strip */}
+                <div className="apple-stats-strip">
+                    <div className="apple-stat-item">
+                        <span>Total:</span>
+                        <strong>{stats.total || contacts.length}</strong>
+                    </div>
+                    <div className="apple-stat-item fav">
+                        <span>Favorites:</span>
+                        <strong>{stats.favorites || 0}</strong>
+                    </div>
+                    <div className="apple-stat-item work">
+                        <span>Work:</span>
+                        <strong>{stats.categories?.Work || 0}</strong>
+                    </div>
+                    <div className="apple-stat-item vip">
+                        <span>VIP:</span>
+                        <strong>{stats.categories?.VIP || 0}</strong>
+                    </div>
+                    <div className="apple-stat-item">
+                        <span>Family:</span>
+                        <strong>{stats.categories?.Family || 0}</strong>
+                    </div>
+                    <div className="apple-stat-item">
+                        <span>Friends:</span>
+                        <strong>{stats.categories?.Friends || 0}</strong>
+                    </div>
+                </div>
+            </section>
+
+            {/* 3. Master-Detail Two-Column Split View */}
+            <main className="apple-main-container">
+                <div className="apple-split-view">
+                    {/* Left Column: Searchable & Alphabetized Contact List */}
+                    <aside className={`apple-sidebar-pane ${showMobileDetail ? 'mobile-hidden' : ''}`}>
+                        <div className="apple-sidebar-header">
+                            <div className="apple-sidebar-title-row">
+                                <div className="apple-sidebar-title">
+                                    <span>Contacts</span>
+                                    <span className="apple-sidebar-badge">{contacts.length}</span>
+                                </div>
+                                <div className="apple-sidebar-actions">
+                                    <select
+                                        className="apple-mini-btn"
+                                        style={{ background: 'var(--apple-input-bg)', border: '1px solid var(--apple-card-border)', color: 'var(--apple-text)' }}
+                                        value={sortBy}
+                                        onChange={(e) => setSortBy(e.target.value)}
+                                    >
+                                        <option value="name_asc">A → Z</option>
+                                        <option value="name_desc">Z → A</option>
+                                        <option value="recent">Recent</option>
+                                        <option value="company">Company</option>
+                                    </select>
+                                    <button
+                                        className="apple-icon-btn"
+                                        onClick={() => { setEditingContact(null); setModalMode('add'); }}
+                                        title="Create New Contact (Press N)"
+                                    >
+                                        <Icons.Plus />
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Search Box */}
+                            <div className="apple-search-box">
+                                <span className="apple-search-icon"><Icons.Search /></span>
+                                <input
+                                    ref={searchInputRef}
+                                    type="text"
+                                    className="apple-search-input"
+                                    placeholder="Search name, company, email, phone... (⌘K)"
+                                    value={searchQuery}
+                                    onChange={(e) => setSearchQuery(e.target.value)}
+                                />
+                                {searchQuery && (
+                                    <button className="apple-search-clear" onClick={() => setSearchQuery('')}>
+                                        <Icons.Close />
+                                    </button>
+                                )}
+                            </div>
+
+                            {/* Segmented Category Filter Pills */}
+                            <div className="apple-segmented-bar">
+                                {CATEGORIES.map(cat => {
+                                    const count = cat === 'All'
+                                        ? stats.total || contacts.length
+                                        : cat === 'Favorites'
+                                        ? stats.favorites
+                                        : (stats.categories?.[cat] || 0);
+
+                                    return (
+                                        <button
+                                            key={cat}
+                                            className={`apple-segment-pill ${selectedCategory === cat ? 'active' : ''}`}
+                                            onClick={() => setSelectedCategory(cat)}
+                                        >
+                                            <span>{cat}</span>
+                                            <span style={{ opacity: 0.75, fontSize: '0.68rem' }}>({count})</span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+
+                        {/* Alphabetized Group List */}
+                        <div className="apple-contacts-list-wrapper">
+                            {loading && contacts.length === 0 ? (
+                                <div style={{ padding: '40px 20px', textAlign: 'center', color: 'var(--apple-text-secondary)' }}>
+                                    <div className="apple-loader-spinner" style={{ margin: '0 auto 12px' }}></div>
+                                    <p style={{ fontSize: '0.85rem' }}>Loading contacts...</p>
+                                </div>
+                            ) : groupedContacts.length === 0 ? (
+                                <div style={{ padding: '48px 20px', textAlign: 'center', color: 'var(--apple-text-secondary)' }}>
+                                    <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px', color: 'var(--apple-text-muted)' }}>
+                                        <Icons.Search />
+                                    </div>
+                                    <h4 style={{ color: 'var(--apple-text)', marginBottom: '4px' }}>No Contacts Found</h4>
+                                    <p style={{ fontSize: '0.82rem', marginBottom: '14px' }}>Try adjusting your search query or category filters.</p>
+                                    <button
+                                        className="apple-btn apple-btn-secondary"
+                                        style={{ fontSize: '0.78rem', padding: '6px 14px' }}
+                                        onClick={() => { setSearchQuery(''); setSelectedCategory('All'); }}
+                                    >
+                                        Reset Filters
+                                    </button>
+                                </div>
+                            ) : (
+                                groupedContacts.map(group => (
+                                    <div key={group.letter} className="apple-letter-group">
+                                        <div className="apple-letter-header">
+                                            <div className="apple-letter-badge">{group.letter}</div>
+                                            <div className="apple-letter-line"></div>
+                                            <span className="apple-letter-count">{group.items.length}</span>
+                                        </div>
+
+                                        {group.items.map(contact => {
+                                            const isSelected = selectedContactId === contact.id;
+                                            const displayName = contact.name || contact.full_name || `${contact.first_name} ${contact.last_name}`.trim();
+                                            return (
+                                                <div
+                                                    key={contact.id}
+                                                    className={`apple-contact-row ${isSelected ? 'selected' : ''}`}
+                                                    onClick={() => {
+                                                        setSelectedContactId(contact.id);
+                                                        setShowMobileDetail(true);
+                                                    }}
+                                                >
+                                                    <div
+                                                        className="apple-avatar"
+                                                        style={{ background: contact.avatar_color || AVATAR_GRADIENTS[0] }}
+                                                    >
+                                                        {contact.avatar_url ? (
+                                                            <img src={contact.avatar_url} alt={displayName} style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
+                                                        ) : (
+                                                            contact.initials || '?'
+                                                        )}
+                                                    </div>
+
+                                                    <div className="apple-contact-info">
+                                                        <div className="apple-contact-name-row">
+                                                            <span className="apple-contact-name">{displayName}</span>
+                                                            <button
+                                                                className={`apple-fav-star-btn ${contact.is_favorite ? 'is-fav' : ''}`}
+                                                                onClick={(e) => handleToggleFavorite(e, contact)}
+                                                                title={contact.is_favorite ? 'Remove Favorite' : 'Add Favorite'}
+                                                            >
+                                                                <Icons.Star filled={contact.is_favorite} />
+                                                            </button>
+                                                        </div>
+
+                                                        <div className="apple-contact-subtitle">
+                                                            {contact.job_title && contact.company
+                                                                ? `${contact.job_title} · ${contact.company}`
+                                                                : contact.company || contact.job_title || contact.phone}
+                                                        </div>
+                                                    </div>
+
+                                                    {contact.category && contact.category !== 'Other' && (
+                                                        <span className={`apple-contact-tag ${contact.category}`}>
+                                                            {contact.category}
+                                                        </span>
+                                                    )}
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                ))
+                            )}
+                        </div>
+                    </aside>
+
+                    {/* Right Column: Full Details of Selected Contact */}
+                    <section className={`apple-detail-pane ${!showMobileDetail ? 'mobile-hidden' : ''}`}>
+                        {selectedContact ? (
+                            <>
+                                {/* Profile Hero Banner */}
+                                <div className="apple-detail-hero">
+                                    <div className="apple-detail-hero-top">
+                                        <button className="apple-back-btn" onClick={() => setShowMobileDetail(false)}>
+                                            <Icons.ChevronLeft />
+                                            <span>Back</span>
+                                        </button>
+                                        <div></div>
+                                    </div>
+
+                                    <div className="apple-detail-avatar-wrap">
+                                        <div
+                                            className="apple-avatar large"
+                                            style={{ background: selectedContact.avatar_color || AVATAR_GRADIENTS[0] }}
+                                        >
+                                            {selectedContact.avatar_url ? (
+                                                <img src={selectedContact.avatar_url} alt={selectedContact.name} style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
+                                            ) : (
+                                                selectedContact.initials || '?'
+                                            )}
+                                        </div>
+                                        {selectedContact.is_favorite && (
+                                            <div className="apple-detail-fav-badge" title="Favorite Contact">
+                                                <Icons.Star filled={true} />
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    <h2 className="apple-detail-fullname">
+                                        {selectedContact.name || selectedContact.full_name || `${selectedContact.first_name} ${selectedContact.last_name}`.trim()}
+                                    </h2>
+
+                                    <div className="apple-detail-subtitle">
+                                        {selectedContact.job_title && <span>{selectedContact.job_title}</span>}
+                                        {selectedContact.job_title && selectedContact.company && <span>·</span>}
+                                        {selectedContact.company && <strong style={{ color: 'var(--apple-text)' }}>{selectedContact.company}</strong>}
+                                    </div>
+
+                                    <div className="apple-detail-pill-group">
+                                        {selectedContact.category && (
+                                            <span className={`apple-contact-tag ${selectedContact.category}`} style={{ padding: '3px 10px', fontSize: '0.74rem' }}>
+                                                {selectedContact.category}
+                                            </span>
+                                        )}
+                                        <span className="apple-owner-badge">
+                                            <Icons.User />
+                                            <span>Owner:</span>
+                                            <strong>{selectedContact.owner_name || selectedContact.owner_username || 'Private Vault'}</strong>
+                                        </span>
+                                    </div>
+
+                                    {/* iOS Style Quick Action Toolbar */}
+                                    <div className="apple-action-toolbar">
+                                        {selectedContact.phone && (
+                                            <a href={`tel:${selectedContact.phone}`} className="apple-action-btn" title="Call">
+                                                <div className="apple-action-icon-circle"><Icons.Phone /></div>
+                                                <span>Call</span>
+                                            </a>
+                                        )}
+                                        {selectedContact.phone && (
+                                            <a href={`sms:${selectedContact.phone}`} className="apple-action-btn" title="Send Message">
+                                                <div className="apple-action-icon-circle"><Icons.Message /></div>
+                                                <span>Message</span>
+                                            </a>
+                                        )}
+                                        {selectedContact.email && (
+                                            <a
+                                                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(selectedContact.email)}`}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="apple-action-btn"
+                                                title="Compose in Gmail"
+                                            >
+                                                <div className="apple-action-icon-circle"><Icons.Mail /></div>
+                                                <span>Gmail</span>
+                                            </a>
+                                        )}
+                                        <button
+                                            className="apple-action-btn"
+                                            onClick={(e) => handleToggleFavorite(e, selectedContact)}
+                                            title="Toggle Favorite"
+                                        >
+                                            <div className="apple-action-icon-circle" style={{ color: selectedContact.is_favorite ? 'var(--apple-yellow)' : 'inherit' }}>
+                                                <Icons.Star filled={selectedContact.is_favorite} />
+                                            </div>
+                                            <span>{selectedContact.is_favorite ? 'Favorited' : 'Favorite'}</span>
+                                        </button>
+                                        <button
+                                            className="apple-action-btn"
+                                            onClick={() => setModalMode('qr')}
+                                            title="View QR Code vCard"
+                                        >
+                                            <div className="apple-action-icon-circle"><Icons.QrCode /></div>
+                                            <span>QR Code</span>
+                                        </button>
+                                        <button
+                                            className="apple-action-btn"
+                                            onClick={() => exportVCard(selectedContact)}
+                                            title="Download vCard"
+                                        >
+                                            <div className="apple-action-icon-circle"><Icons.Download /></div>
+                                            <span>vCard</span>
+                                        </button>
+                                        <button
+                                            className="apple-action-btn"
+                                            onClick={() => { setEditingContact(selectedContact); setModalMode('edit'); }}
+                                            title="Edit Contact"
+                                        >
+                                            <div className="apple-action-icon-circle"><Icons.Edit /></div>
+                                            <span>Edit</span>
+                                        </button>
+                                        <button
+                                            className="apple-action-btn action-danger"
+                                            onClick={() => setModalMode('delete')}
+                                            title="Delete Contact"
+                                        >
+                                            <div className="apple-action-icon-circle"><Icons.Trash /></div>
+                                            <span>Delete</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                {/* Information Sections */}
+                                <div className="apple-detail-body">
+                                    {/* Phone Numbers */}
+                                    <div className="apple-card-section">
+                                        <div className="apple-section-header">
+                                            <span className="apple-section-title"><Icons.Phone /> Phone Numbers</span>
+                                        </div>
+                                        <div className="apple-info-rows">
+                                            <div className="apple-info-row">
+                                                <span className="apple-info-label">Primary Mobile</span>
+                                                <div className="apple-info-value">
+                                                    <a href={`tel:${selectedContact.phone}`}>{selectedContact.phone}</a>
+                                                    <button
+                                                        className="apple-mini-btn"
+                                                        onClick={() => {
+                                                            navigator.clipboard.writeText(selectedContact.phone);
+                                                            addToast('Copied phone number!', 'success');
+                                                        }}
+                                                        title="Copy Phone Number"
+                                                    >
+                                                        <Icons.Copy />
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            {selectedContact.secondary_phone && (
+                                                <div className="apple-info-row">
+                                                    <span className="apple-info-label">Work / Secondary</span>
+                                                    <div className="apple-info-value">
+                                                        <a href={`tel:${selectedContact.secondary_phone}`}>{selectedContact.secondary_phone}</a>
+                                                        <button
+                                                            className="apple-mini-btn"
+                                                            onClick={() => {
+                                                                navigator.clipboard.writeText(selectedContact.secondary_phone);
+                                                                addToast('Copied secondary phone!', 'success');
+                                                            }}
+                                                        >
+                                                            <Icons.Copy />
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
+
+                                    {/* Email & Web */}
+                                    <div className="apple-card-section">
+                                        <div className="apple-section-header">
+                                            <span className="apple-section-title"><Icons.Mail /> Email & Digital Presence</span>
+                                        </div>
+                                        <div className="apple-info-rows">
+                                            {selectedContact.email ? (
+                                                <div className="apple-info-row">
+                                                    <span className="apple-info-label">Email Address</span>
+                                                    <div className="apple-info-value">
+                                                        <a
+                                                            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(selectedContact.email)}`}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            title="Compose in Gmail"
+                                                        >
+                                                            {selectedContact.email}
+                                                        </a>
+                                                        <a
+                                                            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(selectedContact.email)}`}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            className="apple-mini-btn"
+                                                            title="Open in Gmail"
+                                                        >
+                                                            <Icons.Mail />
+                                                        </a>
+                                                        <button
+                                                            className="apple-mini-btn"
+                                                            onClick={() => {
+                                                                navigator.clipboard.writeText(selectedContact.email);
+                                                                addToast('Copied email address!', 'success');
+                                                            }}
+                                                            title="Copy Email Address"
+                                                        >
+                                                            <Icons.Copy />
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            ) : (
+                                                <div className="apple-info-row">
+                                                    <span className="apple-info-label">Email</span>
+                                                    <span style={{ color: 'var(--apple-text-muted)', fontSize: '0.85rem' }}>None provided</span>
+                                                </div>
+                                            )}
+
+                                            {selectedContact.website && (
+                                                <div className="apple-info-row">
+                                                    <span className="apple-info-label">Website / Portfolio</span>
+                                                    <div className="apple-info-value">
+                                                        <a href={selectedContact.website.startsWith('http') ? selectedContact.website : `https://${selectedContact.website}`} target="_blank" rel="noreferrer">
+                                                            {selectedContact.website}
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
+
+                                    {/* Organization & Location */}
+                                    <div className="apple-card-section">
+                                        <div className="apple-section-header">
+                                            <span className="apple-section-title"><Icons.Building /> Workplace & Location</span>
+                                        </div>
+                                        <div className="apple-info-rows">
+                                            <div className="apple-info-row">
+                                                <span className="apple-info-label">Company / Org</span>
+                                                <span className="apple-info-value">{selectedContact.company || '—'}</span>
+                                            </div>
+                                            <div className="apple-info-row">
+                                                <span className="apple-info-label">Role / Job Title</span>
+                                                <span className="apple-info-value">{selectedContact.job_title || '—'}</span>
+                                            </div>
+                                            {selectedContact.address && (
+                                                <div className="apple-info-row">
+                                                    <span className="apple-info-label">Address</span>
+                                                    <div className="apple-info-value">
+                                                        <span>{selectedContact.address}</span>
+                                                        <a
+                                                            href={`https://maps.google.com/?q=${encodeURIComponent(selectedContact.address)}`}
+                                                            target="_blank"
+                                                            rel="noreferrer"
+                                                            className="apple-mini-btn"
+                                                            title="Open in Maps"
+                                                        >
+                                                            <Icons.MapPin />
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
+
+                                    {/* Apple Notes Card */}
+                                    {selectedContact.notes && (
+                                        <div className="apple-notes-card">
+                                            <div className="apple-section-header">
+                                                <span className="apple-section-title">Private Notes</span>
+                                            </div>
+                                            <div className="apple-notes-content">
+                                                {selectedContact.notes}
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    {/* Metadata & Vault Ownership */}
+                                    <div className="apple-card-section" style={{ background: 'transparent' }}>
+                                        <div className="apple-info-rows" style={{ fontSize: '0.75rem', color: 'var(--apple-text-muted)' }}>
+                                            <div className="apple-info-row" style={{ borderBottom: 'none', padding: 0 }}>
+                                                <span>Vault Owner: <strong>{selectedContact.owner_name || 'Private Vault'}</strong></span>
+                                                <span>Updated: {new Date(selectedContact.updated_at || Date.now()).toLocaleDateString()}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </>
+                        ) : (
+                            <div className="apple-empty-detail">
+                                <div className="apple-empty-icon" style={{ display: 'flex', justifyContent: 'center', marginBottom: '18px', color: 'var(--apple-text-muted)' }}>
+                                    <Icons.User />
+                                </div>
+                                <h3 className="apple-empty-title">Select a Contact</h3>
+                                <p className="apple-empty-desc">
+                                    Choose any contact from the alphabetized list on the left to view complete details, or create a new contact.
+                                </p>
+                                <button
+                                    className="apple-btn apple-btn-primary"
+                                    onClick={() => { setEditingContact(null); setModalMode('add'); }}
+                                >
+                                    <Icons.Plus />
+                                    <span>Create New Contact</span>
+                                </button>
+                            </div>
+                        )}
+                    </section>
+                </div>
+            </main>
+
+            {/* 4. Modals & Sheets */}
+            {(modalMode === 'add' || modalMode === 'edit') && (
+                <AppleContactFormModal
+                    mode={modalMode}
+                    contact={editingContact}
+                    onClose={() => { setModalMode(null); setEditingContact(null); }}
+                    onSuccess={(msg, newId) => {
+                        addToast(msg, 'success');
+                        setModalMode(null);
+                        setEditingContact(null);
+                        if (newId) setSelectedContactId(newId);
+                        fetchContacts(true);
+                    }}
+                    addToast={addToast}
+                />
+            )}
+
+            {/* QR Code Modal */}
+            {modalMode === 'qr' && selectedContact && (
+                <AppleQrModal
+                    contact={selectedContact}
+                    onClose={() => setModalMode(null)}
+                    addToast={addToast}
+                />
+            )}
+
+            {/* Delete Confirmation Sheet */}
+            {modalMode === 'delete' && selectedContact && (
+                <div className="apple-modal-overlay" onClick={() => setModalMode(null)}>
+                    <div className="apple-modal-sheet" style={{ maxWidth: '440px' }} onClick={e => e.stopPropagation()}>
+                        <div className="apple-modal-header">
+                            <h3 className="apple-modal-title">Delete Contact?</h3>
+                            <button className="apple-icon-btn" onClick={() => setModalMode(null)}><Icons.Close /></button>
+                        </div>
+                        <div className="apple-modal-body" style={{ textAlign: 'center', padding: '24px 20px' }}>
+                            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px', color: 'var(--apple-red)' }}>
+                                <Icons.Trash />
+                            </div>
+                            <h4 style={{ color: 'var(--apple-text)', marginBottom: '8px' }}>
+                                Remove {selectedContact.name || selectedContact.full_name}?
+                            </h4>
+                            <p style={{ color: 'var(--apple-text-secondary)', fontSize: '0.85rem', lineHeight: 1.5 }}>
+                                This contact will be permanently removed from your private vault. This action cannot be undone.
+                            </p>
+                        </div>
+                        <div className="apple-modal-footer">
+                            <button className="apple-btn apple-btn-secondary" onClick={() => setModalMode(null)}>Cancel</button>
+                            <button
+                                className="apple-btn"
+                                style={{ background: 'var(--apple-red)', color: '#fff' }}
+                                onClick={handleDeleteContact}
+                            >
+                                Yes, Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* 5. Dynamic Island Notification Toasts */}
+            <div className="apple-toast-container">
+                {toasts.map(toast => (
+                    <div key={toast.id} className="apple-toast">
+                        <span style={{ display: 'flex', alignItems: 'center' }}>
+                            {toast.type === 'success' ? <Icons.Check /> : toast.type === 'danger' ? <Icons.Close /> : <Icons.Sparkles />}
+                        </span>
+                        <span>{toast.message}</span>
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
+}
+
+// Apple Contact Form Modal Component (macOS Sheet Style)
+function AppleContactFormModal({ mode, contact, onClose, onSuccess, addToast }) {
+    const isEdit = mode === 'edit';
+    const [formData, setFormData] = useState({
+        name: contact?.name || contact?.full_name || '',
+        phone: contact?.phone || '',
+        secondary_phone: contact?.secondary_phone || '',
+        email: contact?.email || '',
+        company: contact?.company || '',
+        job_title: contact?.job_title || '',
+        owner_name: contact?.owner_name || 'Apple Executive Vault',
+        category: contact?.category || 'Work',
+        avatar_color: contact?.avatar_color || AVATAR_GRADIENTS[0],
+        avatar_url: contact?.avatar_url || '',
+        address: contact?.address || '',
+        birthday: contact?.birthday || '',
+        website: contact?.website || '',
+        notes: contact?.notes || '',
+        is_favorite: contact?.is_favorite || false
+    });
+
+    const [submitting, setSubmitting] = useState(false);
+    const [errorMsg, setErrorMsg] = useState('');
+
+    const handleChange = (e) => {
+        const { name, value, type, checked } = e.target;
+        setFormData(prev => ({
+            ...prev,
+            [name]: type === 'checkbox' ? checked : value
+        }));
+    };
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setErrorMsg('');
+
+        const contactName = formData.name.trim();
+        const contactPhone = formData.phone.trim();
+
+        if (!contactName) {
+            setErrorMsg('Please enter a full contact name.');
+            return;
+        }
+        if (!contactPhone) {
+            setErrorMsg('Please provide a valid phone number.');
+            return;
+        }
+
+        // Clean & sanitize payload
+        const payload = {
+            name: contactName,
+            phone: contactPhone,
+            secondary_phone: formData.secondary_phone?.trim() || '',
+            email: formData.email?.trim() || '',
+            company: formData.company?.trim() || '',
+            job_title: formData.job_title?.trim() || '',
+            owner_name: formData.owner_name?.trim() || 'Apple Executive Vault',
+            category: formData.category || 'Work',
+            avatar_color: formData.avatar_color || AVATAR_GRADIENTS[0],
+            avatar_url: formData.avatar_url?.trim() || '',
+            address: formData.address?.trim() || '',
+            website: formData.website?.trim() || '',
+            notes: formData.notes?.trim() || '',
+            is_favorite: Boolean(formData.is_favorite)
+        };
+
+        if (formData.birthday && formData.birthday.trim()) {
+            payload.birthday = formData.birthday.trim();
+        }
+
+        try {
+            setSubmitting(true);
+            const url = isEdit ? `/api/contacts/${contact.id}/` : '/api/contacts/';
+            const method = isEdit ? 'PUT' : 'POST';
+
+            const res = await fetch(url, {
+                method,
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            if (res.ok) {
+                const savedData = await res.json();
+                onSuccess(
+                    isEdit ? `Updated ${contactName}` : `Created ${contactName}`,
+                    savedData.id
+                );
+            } else {
+                const errData = await res.json();
+                let userFriendlyError = 'Could not save contact. Please check your inputs.';
+                if (typeof errData === 'object' && errData !== null) {
+                    const messages = Object.entries(errData).map(([key, val]) => {
+                        const fieldName = key.replace(/_/g, ' ').toUpperCase();
+                        const fieldMsg = Array.isArray(val) ? val.join(' ') : String(val);
+                        return `${fieldName}: ${fieldMsg}`;
+                    });
+                    userFriendlyError = messages.join(' | ');
+                }
+                setErrorMsg(userFriendlyError);
+            }
+        } catch (err) {
+            console.error('Submit error:', err);
+            setErrorMsg('Network error while communicating with server.');
+        } finally {
+            setSubmitting(false);
+        }
+    };
+
+    return (
+        <div className="apple-modal-overlay" onClick={onClose}>
+            <div className="apple-modal-sheet" onClick={e => e.stopPropagation()}>
+                <div className="apple-modal-header">
+                    <h3 className="apple-modal-title">
+                        {isEdit ? 'Edit Contact' : 'New mini-phonebook Contact'}
+                    </h3>
+                    <button className="apple-icon-btn" onClick={onClose}><Icons.Close /></button>
+                </div>
+
+                <form onSubmit={handleSubmit} className="apple-modal-body">
+                    {errorMsg && (
+                        <div style={{ padding: '10px 14px', background: 'var(--apple-red-subtle)', border: '1px solid var(--apple-red)', borderRadius: '8px', color: 'var(--apple-red)', fontSize: '0.82rem' }}>
+                            {errorMsg}
+                        </div>
+                    )}
+
+                    {/* Avatar Color Swatch Picker */}
+                    <div className="apple-form-group">
+                        <label className="apple-form-label">Contact Avatar Theme</label>
+                        <div className="apple-color-picker-grid">
+                            {AVATAR_GRADIENTS.map((grad, idx) => (
+                                <div
+                                    key={idx}
+                                    className={`apple-color-swatch ${formData.avatar_color === grad ? 'active' : ''}`}
+                                    style={{ background: grad }}
+                                    onClick={() => setFormData(prev => ({ ...prev, avatar_color: grad }))}
+                                />
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Full Name & Owner */}
+                    <div className="apple-form-row-2">
+                        <div className="apple-form-group">
+                            <label className="apple-form-label">Full Name *</label>
+                            <input
+                                type="text"
+                                name="name"
+                                required
+                                className="apple-form-input"
+                                placeholder="e.g. Steve Wozniak"
+                                value={formData.name}
+                                onChange={handleChange}
+                            />
+                        </div>
+                        <div className="apple-form-group">
+                            <label className="apple-form-label">Category</label>
+                            <select
+                                name="category"
+                                className="apple-form-select"
+                                value={formData.category}
+                                onChange={handleChange}
+                            >
+                                <option value="Work">Work</option>
+                                <option value="VIP">VIP</option>
+                                <option value="Family">Family</option>
+                                <option value="Friends">Friends</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    {/* Phone & Secondary Phone */}
+                    <div className="apple-form-row-2">
+                        <div className="apple-form-group">
+                            <label className="apple-form-label">Primary Phone *</label>
+                            <input
+                                type="tel"
+                                name="phone"
+                                required
+                                className="apple-form-input"
+                                placeholder="+1 (555) 000-0000"
+                                value={formData.phone}
+                                onChange={handleChange}
+                            />
+                        </div>
+                        <div className="apple-form-group">
+                            <label className="apple-form-label">Secondary Phone</label>
+                            <input
+                                type="tel"
+                                name="secondary_phone"
+                                className="apple-form-input"
+                                placeholder="+1 (555) 111-2222"
+                                value={formData.secondary_phone}
+                                onChange={handleChange}
+                            />
+                        </div>
+                    </div>
+
+                    {/* Email & Company */}
+                    <div className="apple-form-row-2">
+                        <div className="apple-form-group">
+                            <label className="apple-form-label">Email Address</label>
+                            <input
+                                type="email"
+                                name="email"
+                                className="apple-form-input"
+                                placeholder="contact@apple.com"
+                                value={formData.email}
+                                onChange={handleChange}
+                            />
+                        </div>
+                        <div className="apple-form-group">
+                            <label className="apple-form-label">Company / Organization</label>
+                            <input
+                                type="text"
+                                name="company"
+                                className="apple-form-input"
+                                placeholder="Apple Inc."
+                                value={formData.company}
+                                onChange={handleChange}
+                            />
+                        </div>
+                    </div>
+
+                    {/* Job Title & Vault Owner */}
+                    <div className="apple-form-row-2">
+                        <div className="apple-form-group">
+                            <label className="apple-form-label">Job Title</label>
+                            <input
+                                type="text"
+                                name="job_title"
+                                className="apple-form-input"
+                                placeholder="Senior Hardware Engineer"
+                                value={formData.job_title}
+                                onChange={handleChange}
+                            />
+                        </div>
+                        <div className="apple-form-group">
+                            <label className="apple-form-label">Vault Owner Tag</label>
+                            <input
+                                type="text"
+                                name="owner_name"
+                                className="apple-form-input"
+                                placeholder="Personal Account"
+                                value={formData.owner_name}
+                                onChange={handleChange}
+                            />
+                        </div>
+                    </div>
+
+                    {/* Physical Address */}
+                    <div className="apple-form-group">
+                        <label className="apple-form-label">Physical Address</label>
+                        <input
+                            type="text"
+                            name="address"
+                            className="apple-form-input"
+                            placeholder="1 Apple Park Way, Cupertino, CA"
+                            value={formData.address}
+                            onChange={handleChange}
+                        />
+                    </div>
+
+                    {/* Website */}
+                    <div className="apple-form-group">
+                        <label className="apple-form-label">Website / Social URL</label>
+                        <input
+                            type="url"
+                            name="website"
+                            className="apple-form-input"
+                            placeholder="https://apple.com"
+                            value={formData.website}
+                            onChange={handleChange}
+                        />
+                    </div>
+
+                    {/* Notes */}
+                    <div className="apple-form-group">
+                        <label className="apple-form-label">Private Notes & Memos</label>
+                        <textarea
+                            name="notes"
+                            rows="3"
+                            className="apple-form-textarea"
+                            placeholder="Important meeting notes, shared projects, mutual contacts..."
+                            value={formData.notes}
+                            onChange={handleChange}
+                        />
+                    </div>
+
+                    {/* Favorite Checkbox */}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px' }}>
+                        <input
+                            type="checkbox"
+                            id="is_favorite"
+                            name="is_favorite"
+                            checked={formData.is_favorite}
+                            onChange={handleChange}
+                            style={{ width: '16px', height: '16px', accentColor: 'var(--apple-blue)' }}
+                        />
+                        <label htmlFor="is_favorite" style={{ fontSize: '0.85rem', color: 'var(--apple-text)', cursor: 'pointer' }}>
+                            Mark as Favorite Contact
+                        </label>
+                    </div>
+
+                    <div className="apple-modal-footer">
+                        <button type="button" className="apple-btn apple-btn-secondary" onClick={onClose}>
+                            Cancel
+                        </button>
+                        <button type="submit" className="apple-btn apple-btn-primary" disabled={submitting}>
+                            {submitting ? 'Saving...' : isEdit ? 'Save Changes' : 'Create Contact'}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    );
+}
+
+// Apple QR Code vCard Modal Component
+function AppleQrModal({ contact, onClose, addToast }) {
+    const canvasRef = useRef(null);
+    const [qrMode, setQrMode] = useState('vcard'); // 'vcard' | 'phone'
+    const displayName = contact.name || contact.full_name || `${contact.first_name || ''} ${contact.last_name || ''}`.trim() || 'Contact';
+
+    const vcardData = useMemo(() => {
+        return [
+            'BEGIN:VCARD',
+            'VERSION:3.0',
+            `FN:${displayName}`,
+            `N:${contact.last_name || ''};${contact.first_name || ''};;;`,
+            contact.phone ? `TEL;TYPE=CELL:${contact.phone}` : '',
+            contact.secondary_phone ? `TEL;TYPE=WORK:${contact.secondary_phone}` : '',
+            contact.email ? `EMAIL;TYPE=INTERNET:${contact.email}` : '',
+            contact.company ? `ORG:${contact.company}` : '',
+            contact.job_title ? `TITLE:${contact.job_title}` : '',
+            contact.address ? `ADR;TYPE=HOME:;;${contact.address};;;;` : '',
+            contact.website ? `URL:${contact.website}` : '',
+            contact.notes ? `NOTE:${contact.notes.replace(/\n/g, ' ')}` : '',
+            'END:VCARD'
+        ].filter(Boolean).join('\n');
+    }, [contact, displayName]);
+
+    const qrDataText = qrMode === 'vcard' ? vcardData : (contact.phone ? `tel:${contact.phone}` : vcardData);
+    const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=${encodeURIComponent(qrDataText)}&bgcolor=ffffff&color=000000&margin=2&qzone=1`;
+
+    useEffect(() => {
+        if (window.QRCode && canvasRef.current) {
+            try {
+                if (typeof window.QRCode.toCanvas === 'function') {
+                    window.QRCode.toCanvas(canvasRef.current, qrDataText, {
+                        width: 220,
+                        margin: 2,
+                        color: { dark: '#000000', light: '#ffffff' }
+                    }, (err) => {
+                        if (err) console.warn('Canvas QR warning:', err);
+                    });
+                }
+            } catch (err) {
+                console.warn('Canvas QR error:', err);
+            }
+        }
+    }, [qrDataText]);
+
+    const copyVCard = () => {
+        navigator.clipboard.writeText(vcardData);
+        addToast('Copied vCard data to clipboard!', 'success');
+    };
+
+    return (
+        <div className="apple-modal-overlay" onClick={onClose}>
+            <div className="apple-modal-sheet" style={{ maxWidth: '440px' }} onClick={e => e.stopPropagation()}>
+                <div className="apple-modal-header">
+                    <h3 className="apple-modal-title">vCard QR Code</h3>
+                    <button className="apple-icon-btn" onClick={onClose}><Icons.Close /></button>
+                </div>
+                <div className="apple-modal-body" style={{ textAlign: 'center' }}>
+                    <p style={{ fontSize: '0.86rem', color: 'var(--apple-text-secondary)', marginBottom: '12px' }}>
+                        Scan with your iPhone or Android camera to instantly import <strong>{displayName}</strong> into your contacts.
+                    </p>
+
+                    {/* Mode Toggle */}
+                    <div style={{ display: 'flex', justifyContent: 'center', gap: '6px', marginBottom: '12px' }}>
+                        <button
+                            type="button"
+                            className={`apple-segment-pill ${qrMode === 'vcard' ? 'active' : ''}`}
+                            onClick={() => setQrMode('vcard')}
+                            style={{ fontSize: '0.75rem', padding: '4px 12px' }}
+                        >
+                            Full Contact Card
+                        </button>
+                        {contact.phone && (
+                            <button
+                                type="button"
+                                className={`apple-segment-pill ${qrMode === 'phone' ? 'active' : ''}`}
+                                onClick={() => setQrMode('phone')}
+                                style={{ fontSize: '0.75rem', padding: '4px 12px' }}
+                            >
+                                Direct Call (tel:)
+                            </button>
+                        )}
+                    </div>
+
+                    {/* QR Code Container */}
+                    <div className="apple-qrcode-box">
+                        <img
+                            src={qrImageUrl}
+                            alt={`QR code for ${displayName}`}
+                            className="apple-qr-image"
+                            loading="eager"
+                        />
+                    </div>
+
+                    <div style={{ marginTop: '8px', fontSize: '0.8rem', color: 'var(--apple-text-muted)' }}>
+                        <div>{contact.phone || 'No phone'}</div>
+                        {contact.email && <div>{contact.email}</div>}
+                    </div>
+
+                    <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginTop: '14px' }}>
+                        <button
+                            type="button"
+                            className="apple-btn apple-btn-secondary"
+                            style={{ fontSize: '0.78rem', padding: '6px 12px' }}
+                            onClick={copyVCard}
+                        >
+                            <Icons.Copy />
+                            <span>Copy vCard</span>
+                        </button>
+                        <a
+                            href={qrImageUrl}
+                            download={`${displayName.replace(/\s+/g, '_')}_QR.png`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="apple-btn apple-btn-secondary"
+                            style={{ fontSize: '0.78rem', padding: '6px 12px' }}
+                        >
+                            <Icons.Download />
+                            <span>Save Image</span>
+                        </a>
+                    </div>
+                </div>
+                <div className="apple-modal-footer" style={{ justifyContent: 'center' }}>
+                    <button className="apple-btn apple-btn-primary" onClick={onClose} style={{ minWidth: '120px' }}>
+                        Done
+                    </button>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+// Apple Liquid Glass Authentication Screen Component
+function AppleAuthScreen({ onAuthSuccess, addToast, theme, toggleTheme }) {
+    const [tab, setTab] = useState('login'); // 'login' | 'register'
+    const [loginData, setLoginData] = useState({ username: '', password: '' });
+    const [regData, setRegData] = useState({
+        username: '',
+        password: '',
+        confirm_password: '',
+        email: '',
+        first_name: '',
+        last_name: ''
+    });
+    const [submitting, setSubmitting] = useState(false);
+    const [errorMsg, setErrorMsg] = useState('');
+
+    const handleLogin = async (e) => {
+        e.preventDefault();
+        setErrorMsg('');
+
+        if (!loginData.username.trim() || !loginData.password) {
+            setErrorMsg('Please enter both username and password.');
+            return;
+        }
+
+        try {
+            setSubmitting(true);
+            const res = await fetch('/api/auth/login/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    username: loginData.username.trim(),
+                    password: loginData.password
+                })
+            });
+
+            const data = await res.json();
+            if (res.ok && data.success) {
+                onAuthSuccess(data.user, data.message);
+            } else {
+                setErrorMsg(data.error || 'Invalid username or password.');
+            }
+        } catch (err) {
+            console.error('Login error:', err);
+            setErrorMsg('Could not connect to authentication server.');
+        } finally {
+            setSubmitting(false);
+        }
+    };
+
+    const handleRegister = async (e) => {
+        e.preventDefault();
+        setErrorMsg('');
+
+        const uname = regData.username.trim();
+        if (!uname) {
+            setErrorMsg('Please choose a username.');
+            return;
+        }
+        if (!regData.password) {
+            setErrorMsg('Please create a password.');
+            return;
+        }
+        if (regData.password.length < 4) {
+            setErrorMsg('Password must be at least 4 characters long.');
+            return;
+        }
+        if (regData.password !== regData.confirm_password) {
+            setErrorMsg('Passwords do not match. Please re-enter.');
+            return;
+        }
+
+        try {
+            setSubmitting(true);
+            const res = await fetch('/api/auth/register/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    username: uname,
+                    password: regData.password,
+                    email: regData.email.trim(),
+                    first_name: regData.first_name.trim(),
+                    last_name: regData.last_name.trim()
+                })
+            });
+
+            const data = await res.json();
+            if (res.ok && data.success) {
+                onAuthSuccess(data.user, `Account created! Welcome, ${data.user.display_name}!`);
+            } else {
+                setErrorMsg(data.error || 'Failed to create account.');
+            }
+        } catch (err) {
+            console.error('Registration error:', err);
+            setErrorMsg('Could not connect to registration server.');
+        } finally {
+            setSubmitting(false);
+        }
+    };
+
+    return (
+        <div className="apple-auth-page">
+            {/* Top Minimal Nav */}
+            <div className="apple-auth-nav">
+                <div className="apple-logo-link">
+                    <span className="apple-logo-icon"></span>
+                    <span className="apple-logo-title">mini-phonebook</span>
+                </div>
+                <button className="apple-nav-btn" onClick={toggleTheme} title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} mode`}>
+                    {theme === 'dark' ? <Icons.Sun /> : <Icons.Moon />}
+                </button>
+            </div>
+
+            {/* Central Liquid Glass Auth Card */}
+            <div className="apple-auth-container">
+                <div className="apple-auth-card">
+                    <div className="apple-auth-header">
+                        <div className="apple-auth-icon-circle">
+                            <Icons.Lock />
+                        </div>
+                        <h2 className="apple-auth-title">
+                            {tab === 'login' ? 'Private Vault Sign In' : 'Create Vault Account'}
+                        </h2>
+                        <p className="apple-auth-subtitle">
+                            {tab === 'login'
+                                ? 'Enter your credentials to access your private address book.'
+                                : 'Set up a new private account for your personal and professional contacts.'}
+                        </p>
+                    </div>
+
+                    {/* Tab Switcher */}
+                    <div className="apple-auth-tab-bar">
+                        <button
+                            className={`apple-auth-tab ${tab === 'login' ? 'active' : ''}`}
+                            onClick={() => { setTab('login'); setErrorMsg(''); }}
+                            type="button"
+                        >
+                            Sign In
+                        </button>
+                        <button
+                            className={`apple-auth-tab ${tab === 'register' ? 'active' : ''}`}
+                            onClick={() => { setTab('register'); setErrorMsg(''); }}
+                            type="button"
+                        >
+                            Create Account
+                        </button>
+                    </div>
+
+                    {errorMsg && (
+                        <div className="apple-auth-error-banner">
+                            <span>{errorMsg}</span>
+                        </div>
+                    )}
+
+                    {tab === 'login' ? (
+                        <form onSubmit={handleLogin} className="apple-auth-form">
+                            <div className="apple-form-group">
+                                <label className="apple-form-label">Username</label>
+                                <input
+                                    type="text"
+                                    required
+                                    className="apple-form-input"
+                                    placeholder="Enter your username"
+                                    value={loginData.username}
+                                    onChange={(e) => setLoginData(prev => ({ ...prev, username: e.target.value }))}
+                                    autoFocus
+                                />
+                            </div>
+
+                            <div className="apple-form-group">
+                                <label className="apple-form-label">Password</label>
+                                <input
+                                    type="password"
+                                    required
+                                    className="apple-form-input"
+                                    placeholder="••••••••"
+                                    value={loginData.password}
+                                    onChange={(e) => setLoginData(prev => ({ ...prev, password: e.target.value }))}
+                                />
+                            </div>
+
+                            <button
+                                type="submit"
+                                className="apple-btn apple-btn-primary apple-auth-submit-btn"
+                                disabled={submitting}
+                            >
+                                {submitting ? 'Authenticating...' : 'Sign In to Vault'}
+                            </button>
+
+                            <div className="apple-auth-footer-switch">
+                                <span>Don't have an account?</span>
+                                <button
+                                    type="button"
+                                    className="apple-auth-link-btn"
+                                    onClick={() => { setTab('register'); setErrorMsg(''); }}
+                                >
+                                    Create Account
+                                </button>
+                            </div>
+                        </form>
+                    ) : (
+                        <form onSubmit={handleRegister} className="apple-auth-form">
+                            <div className="apple-form-row-2">
+                                <div className="apple-form-group">
+                                    <label className="apple-form-label">First Name</label>
+                                    <input
+                                        type="text"
+                                        className="apple-form-input"
+                                        placeholder="Steve"
+                                        value={regData.first_name}
+                                        onChange={(e) => setRegData(prev => ({ ...prev, first_name: e.target.value }))}
+                                    />
+                                </div>
+                                <div className="apple-form-group">
+                                    <label className="apple-form-label">Last Name</label>
+                                    <input
+                                        type="text"
+                                        className="apple-form-input"
+                                        placeholder="Jobs"
+                                        value={regData.last_name}
+                                        onChange={(e) => setRegData(prev => ({ ...prev, last_name: e.target.value }))}
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="apple-form-group">
+                                <label className="apple-form-label">Username *</label>
+                                <input
+                                    type="text"
+                                    required
+                                    className="apple-form-input"
+                                    placeholder="Choose a unique username"
+                                    value={regData.username}
+                                    onChange={(e) => setRegData(prev => ({ ...prev, username: e.target.value }))}
+                                />
+                            </div>
+
+                            <div className="apple-form-group">
+                                <label className="apple-form-label">Email Address (Optional)</label>
+                                <input
+                                    type="email"
+                                    className="apple-form-input"
+                                    placeholder="name@apple.com"
+                                    value={regData.email}
+                                    onChange={(e) => setRegData(prev => ({ ...prev, email: e.target.value }))}
+                                />
+                            </div>
+
+                            <div className="apple-form-row-2">
+                                <div className="apple-form-group">
+                                    <label className="apple-form-label">Password *</label>
+                                    <input
+                                        type="password"
+                                        required
+                                        className="apple-form-input"
+                                        placeholder="Min 4 characters"
+                                        value={regData.password}
+                                        onChange={(e) => setRegData(prev => ({ ...prev, password: e.target.value }))}
+                                    />
+                                </div>
+                                <div className="apple-form-group">
+                                    <label className="apple-form-label">Confirm Password *</label>
+                                    <input
+                                        type="password"
+                                        required
+                                        className="apple-form-input"
+                                        placeholder="Repeat password"
+                                        value={regData.confirm_password}
+                                        onChange={(e) => setRegData(prev => ({ ...prev, confirm_password: e.target.value }))}
+                                    />
+                                </div>
+                            </div>
+
+                            <button
+                                type="submit"
+                                className="apple-btn apple-btn-primary apple-auth-submit-btn"
+                                disabled={submitting}
+                            >
+                                {submitting ? 'Creating Account...' : 'Create Account & Open Vault'}
+                            </button>
+
+                            <div className="apple-auth-footer-switch">
+                                <span>Already have an account?</span>
+                                <button
+                                    type="button"
+                                    className="apple-auth-link-btn"
+                                    onClick={() => { setTab('login'); setErrorMsg(''); }}
+                                >
+                                    Sign In
+                                </button>
+                            </div>
+                        </form>
+                    )}
+                </div>
+            </div>
+        </div>
+    );
+}
+
+// Mount React Root
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+
+</script>
+</body>
+</html>
+
